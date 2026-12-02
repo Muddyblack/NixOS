@@ -133,6 +133,7 @@
   imports =
     [
       ./packages.nix
+      ./home-cleanup.nix
       ./software-library.nix
       ./capture.nix
       ./clipboard.nix
