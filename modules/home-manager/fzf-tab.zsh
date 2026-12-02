@@ -1,4 +1,4 @@
-# fzf-tab beauty upgrades - Powerlevel10k style
+# fzf-tab styling upgrades
 zstyle ':completion:*:descriptions' format '[%d]'
 zstyle ':completion:*:warnings' format '%F{red}󰀧 No matches found%f'
 zstyle ':completion:*:messages' format '%F{yellow}󰋼 %d%f'

@@ -262,11 +262,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796032182,
-        "narHash": "sha256-CeGMxhmPqB9eh3mgCbFsUKzxJxCohDQ9kqyz/EqUQpI=",
+        "lastModified": 1796208402,
+        "narHash": "sha256-Dsehd91LJUtP6+WLjQDrlmUNO0vMDnNpsNqcCIBW2i0=",
         "owner": "FloSch62",
         "repo": "muxus",
-        "rev": "a692c7aad8fef04c6030aa1ed90a011041e10c72",
+        "rev": "5066c9ba2e1dc83f0c379764ec754bb8cbe67f26",
         "type": "github"
       },
       "original": {
@@ -328,11 +328,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1795911899,
-        "narHash": "sha256-SBSMjrMszjivAkz/ppocNu6AF7GIxCeLJvV/V5C1fTg=",
-        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "lastModified": 1796087880,
+        "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1132319.e713fda5ec9f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -341,11 +341,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795963614,
-        "narHash": "sha256-IZIoFLlkJAW0aMWocIJ99SocfGk1WFrUiDZCH1UdUe0=",
-        "rev": "9aa1957a97793db1ac0df0b9f6a9d1da286a24f9",
+        "lastModified": 1796098639,
+        "narHash": "sha256-DsBQeSnGpnsa21R1qpsYawMA/PGbRDlV4y7VXYTH5xs=",
+        "rev": "8c5f4a7eea85fbc561588082cbc4da65305f3cda",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15439.9aa1957a9779/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15522.8c5f4a7eea85/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -480,11 +480,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795875868,
-        "narHash": "sha256-+tBqBPylCA+nPe8W+TD2ekRQdVthdpXYVzjv5cj5VhE=",
+        "lastModified": 1796215262,
+        "narHash": "sha256-QBTHDZhTu1dqpsxI/u5L5j48lVPIgCXKc7y2pMifSZ4=",
         "owner": "Muddyblack",
         "repo": "tidesi",
-        "rev": "fb10c744f9d21177777023df900379c56521f85f",
+        "rev": "72c0a5f565d5a97120e820677a19d45992ef2fad",
         "type": "github"
       },
       "original": {

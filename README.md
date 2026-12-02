@@ -1,7 +1,7 @@
 <h1 align="center">
    <img src="docs/readme/nix_icon_animated.svg" width="100px" alt="NixOS Logo" />
    <br>
-      <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&pause=3000&color=A855F7&center=true&vCenter=true&width=500&lines=muddyblack%27s+NixOS+configuration;Hyprland+%2B+KDE+%2B+COSMIC+%2B+GNOME;Btrfs+%2B+LUKS+%2B+Impermanence;Flakes+%2B+Home+Manager+%2B+Disko;Zsh+%2B+Powerlevel10k" alt="Muddyblack's NixOS configuration features: Hyprland, KDE Plasma 6, COSMIC, GNOME, Btrfs, LUKS, Impermanence, Flakes, Home Manager, Disko, Zsh, and Powerlevel10k" />
+      <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&pause=3000&color=A855F7&center=true&vCenter=true&width=500&lines=muddyblack%27s+NixOS+configuration;Hyprland+%2B+KDE+%2B+COSMIC+%2B+GNOME;Btrfs+%2B+LUKS+%2B+Impermanence;Flakes+%2B+Home+Manager+%2B+Disko;Zsh+%2B+Starship" alt="Muddyblack's NixOS configuration features: Hyprland, KDE Plasma 6, COSMIC, GNOME, Btrfs, LUKS, Impermanence, Flakes, Home Manager, Disko, Zsh, and Starship" />
    <br>
       <img src="docs/readme/gradient.svg" width="100%" alt="Decorative gradient separator" /><br>
    <div align="center">
@@ -147,7 +147,7 @@ In the first few weeks, I managed to like break the system three times a day and
 | **OS** | NixOS 26.05 |
 | **Kernel** | Linux Zen (nixpkgs) |
 | **WM** | Hyprland · KDE Plasma 6 · COSMIC · GNOME (independently toggleable, any combo) |
-| **Shell** | Zsh · Powerlevel10k |
+| **Shell** | Zsh · Starship |
 | **Terminal** | Ghostty |
 | **Bar** | Caelestia Shell |
 | **Widgets** | Glassy System Monitor · AI Usage · Nixdatifier · GitPulse · Tagesschau · Plasma Audio Visualizer · Advanced Weather · Powerchart |
@@ -275,7 +275,7 @@ layouts fall back to the US row.
 
 ## Shell & Tools
 
-Powered by **Zsh** + **Powerlevel10k**, with modern CLI replacements throughout:
+Powered by **Zsh** + **Starship**, with modern CLI replacements throughout:
 
 | Tool | Replaces | Notes |
 |:--|:--|:--|
@@ -289,10 +289,7 @@ Powered by **Zsh** + **Powerlevel10k**, with modern CLI replacements throughout:
 | `gping` | `ping` | Graphical, aliased as `ping` |
 | `xh` | `curl` | Aliased as `curl` |
 
-Reconfigure the prompt:
-```bash
-p10k configure
-```
+The prompt is configured in `modules/home-manager/starship.toml` (rebuild to apply).
 
 ---
 

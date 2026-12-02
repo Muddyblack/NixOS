@@ -105,10 +105,23 @@
   # Nix security settings
   nix.settings.trusted-users = ["root" "@wheel"];
 
-  # Sudo tweaks
-  security.sudo.wheelNeedsPassword = true;
-  security.sudo.extraConfig = ''
-    Defaults timestamp_timeout=15
-    Defaults passwd_timeout=1
-  '';
+  # sudo-rs (memory-safe Rust sudo, Trifecta Tech Foundation; Ubuntu's default).
+  # Switched 2026-12-02. To go back: set sudo-rs.enable = false, sudo.enable = true
+  # and uncomment the classic block below (the two modules are mutually exclusive).
+  # sudo-rs has no passwd_timeout and never lectures, so only the timestamp stays.
+  security.sudo.enable = false;
+  security.sudo-rs = {
+    enable = true;
+    wheelNeedsPassword = true;
+    extraConfig = ''
+      Defaults timestamp_timeout=15
+    '';
+  };
+
+  # Classic sudo:
+  # security.sudo.wheelNeedsPassword = true;
+  # security.sudo.extraConfig = ''
+  #   Defaults timestamp_timeout=15
+  #   Defaults passwd_timeout=1
+  # '';
 }

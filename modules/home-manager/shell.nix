@@ -21,6 +21,15 @@
 
   programs.bat.enable = true;
 
+  # Prompt: Starship (replaced powerlevel10k 2026-12-02). The config lives as a plain
+  # TOML file next to this module; settings stays empty so Home Manager doesn't write
+  # its own starship.toml. The transient prompt is added in zsh initContent below.
+  programs.starship = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+  xdg.configFile."starship.toml".source = ./starship.toml;
+
   programs.cava = {
     enable = true;
     settings = {
@@ -176,11 +185,6 @@
 
     plugins = [
       {
-        name = "powerlevel10k";
-        src = pkgs.zsh-powerlevel10k;
-        file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
-      }
-      {
         name = "zsh-history-substring-search";
         src = pkgs.zsh-history-substring-search;
         file = "share/zsh-history-substring-search/zsh-history-substring-search.zsh";
@@ -202,8 +206,6 @@
         done
 
         [[ $SHLVL -gt 1 ]] && typeset -gi _ghostty_state=1
-
-        [[ ! -f ${./p10k.zsh} ]] || source ${./p10k.zsh}
 
         bindkey "^[[1;5C" forward-word
         bindkey "^[[1;5D" backward-word
@@ -261,6 +263,30 @@
 
         [[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
       ''
+      # Transient prompt (what p10k's TRANSIENT_PROMPT=always did): after Enter, the finished
+      # prompt is redrawn as just "❯ cmd", so scrollback stays compact. This replaces the
+      # zle-line-init widget NixOS sets for keypad mode, so it emits smkx itself.
+      (lib.mkOrder 1500 ''
+        _starship_transient_line_init() {
+          emulate -L zsh
+          printf "%s" "''${terminfo[smkx]}"
+          [[ $CONTEXT == start ]] || return 0
+          while true; do
+            zle .recursive-edit
+            local -i ret=$?
+            [[ $ret == 0 && $KEYS == $'\4' ]] || break
+            [[ -o ignore_eof ]] || exit 0
+          done
+          local saved_prompt=$PROMPT saved_rprompt=$RPROMPT
+          PROMPT='%(?.%F{76}.%F{196})❯%f '
+          RPROMPT=""
+          zle .reset-prompt
+          PROMPT=$saved_prompt RPROMPT=$saved_rprompt
+          if (( ret )); then zle .send-break; else zle .accept-line; fi
+          return ret
+        }
+        zle -N zle-line-init _starship_transient_line_init
+      '')
       # zoxide must initialise last; mkOrder 2000 places it after every other initContent block
       (lib.mkOrder 2000 ''
         eval "$(${lib.getExe pkgs.zoxide} init zsh --cmd cd)"

@@ -13,10 +13,11 @@
     delta
     ssh-to-age
     trash-cli
-    tty-clock
+    # tty-clock # replaced by clock-rs (hosts/muddyblack/home-packages.nix)
     timg
     tealdeer
-    jq
+    jq # kept: scripts call it by path
+    jaq # Rust jq, faster; interactive `jq` alias points here
     yq-go
     tokei
     hyperfine

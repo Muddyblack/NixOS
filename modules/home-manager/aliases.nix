@@ -23,7 +23,7 @@
     hstats = "atuin stats";
     vim = "nvim";
     vi = "nvim";
-    clock = "tty-clock -scC 4";
+    clock = "clock-rs -c blue"; # was: tty-clock -scC 4
     blender-vm = "LIBGL_ALWAYS_SOFTWARE=1 blender";
     py = "python";
     rebuild = "upnix";
@@ -47,6 +47,7 @@
     gl = "git log --oneline --graph --decorate";
 
     dig = "doggo";
+    jq = "jaq";
     z = "__zoxide_z";
   };
 }

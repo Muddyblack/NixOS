@@ -1,5 +1,15 @@
 {pkgs, ...}: {
-  imports = [../../modules/home-manager/resolve.nix];
+  # DaVinci Resolve disabled 2026-12-02 (7.7 GiB, poor on Intel iGPU, Kdenlive used instead).
+  # Re-enable: uncomment this import plus davinci-resolve/drwrap below.
+  # imports = [../../modules/home-manager/resolve.nix];
+
+  # czkawka ships both GUIs; hide the old GTK one so only Krokiet (the new
+  # Slint GUI) shows in the launcher. Delete this block to get it back.
+  xdg.desktopEntries."com.github.qarmin.czkawka" = {
+    name = "Czkawka (old GUI)";
+    exec = "czkawka_gui";
+    noDisplay = true;
+  };
 
   ai.agents = [
     "claude-code"
@@ -126,7 +136,7 @@
     dos2unix
 
     # Media players & apps
-    vlc
+    # vlc # removed 2026-12-02: mpv covers playback (1.4 GiB)
     clock-rs
     termdown
     keepassxc
@@ -146,8 +156,8 @@
     imagemagick
     upscayl
     curtail
-    davinci-resolve
-    drwrap
+    # davinci-resolve
+    # drwrap
     mediainfo
 
     # Editors & IDEs

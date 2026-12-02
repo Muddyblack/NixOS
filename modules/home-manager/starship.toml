@@ -1,0 +1,150 @@
+# Starship prompt, ported 2026-12-02 from the former p10k "lean" config (git history:
+# modules/home-manager/p10k.zsh). Same glyphs and 256-colour codes. Context-only items
+# are limited to what p10k showed (no language versions in project dirs).
+# Linked to ~/.config/starship.toml by modules/home-manager/shell.nix; edit here and rebuild.
+add_newline = false
+command_timeout = 500
+format = """[╭─](fg:244) $os$directory$git_branch$git_state$git_status [$fill](fg:244) \
+$status$cmd_duration$jobs$direnv$python$kubernetes$aws$gcloud$azure$container\
+${env_var.YAZI_LEVEL}${env_var.NVIM}$nix_shell$username$hostname$time
+[╰─](fg:244)$character"""
+
+[fill]
+symbol = "─"
+style = "fg:244"
+
+# ---- left: os_icon dir vcs ----
+[os]
+disabled = false
+format = "[$symbol]($style) "
+style = "fg:white"
+[os.symbols]
+NixOS = ""
+
+[directory]
+format = "[ $path]($style)[$read_only]($read_only_style) "
+repo_root_format = "[ $before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
+style = "fg:31"
+before_repo_root_style = "fg:31"
+repo_root_style = "bold fg:39"
+truncation_length = 6          # keep the last 6 folders in full (only very deep paths shorten, like p10k >80 chars)
+fish_style_pwd_dir_length = 1  # earlier ones become their first letter (p10k-style shortening)
+truncation_symbol = ""
+truncate_to_repo = false
+read_only = " "
+read_only_style = "fg:178"
+
+[git_branch]
+format = "[  $branch]($style) "
+style = "fg:76"
+
+[git_state]
+format = "[$state( $progress_current/$progress_total)]($style) "
+style = "fg:196"
+
+[git_status]
+format = "$ahead_behind$stashed$conflicted$staged$modified$untracked"
+ahead = "[⇡${count}](fg:76) "
+behind = "[⇣${count}](fg:76) "
+diverged = "[⇣${behind_count}⇡${ahead_count}](fg:76) "
+stashed = "[*${count}](fg:76) "
+conflicted = "[~${count}](fg:196) "
+staged = "[+${count}](fg:178) "
+modified = "[!${count}](fg:178) "
+untracked = "[?${count}](fg:39) "
+renamed = ""
+deleted = ""
+
+# ---- right ----
+[status]
+disabled = false
+format = "[✘ $int( $signal_name)]($style) "
+pipestatus = true
+pipestatus_separator = "|"
+pipestatus_format = "[✘ $pipestatus]($style) "
+pipestatus_segment_format = "$status"
+recognize_signal_code = true
+map_symbol = false
+style = "fg:160"
+
+[cmd_duration]
+min_time = 3000
+format = "[$duration]($style) "
+style = "fg:101"
+
+[jobs]
+symbol = ""
+number_threshold = 1000   # icon only, like BACKGROUND_JOBS_VERBOSE=false
+format = "[$symbol]($style) "
+style = "fg:70"
+
+[direnv]
+disabled = false
+format = "[▼]($style) "
+style = "fg:178"
+
+[python]   # only an active venv, like p10k virtualenv (no version, no project detection)
+format = "[ $virtualenv]($style) "
+style = "fg:37"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+[kubernetes]
+disabled = false
+format = "[\U000f10fe $context( /$namespace)]($style) "
+style = "fg:134"
+
+[aws]
+format = "[ $profile( $region)]($style) "
+style = "fg:208"
+
+[gcloud]
+format = "[\U000f02ad $project]($style) "
+style = "fg:32"
+
+[azure]
+disabled = false
+format = "[ $subscription]($style) "
+style = "fg:32"
+
+[container]   # p10k toolbox: distrobox/toolbox
+format = "[⬢ $name]($style) "
+style = "fg:178"
+
+[env_var.YAZI_LEVEL]   # shell spawned from yazi
+format = "[ yazi]($style) "
+style = "fg:178"
+
+[env_var.NVIM]         # shell inside nvim :terminal
+format = "[]($style) "
+style = "fg:34"
+
+[nix_shell]
+format = "[ $state]($style) "
+style = "fg:74"
+
+[username]   # p10k context: only over SSH / as root / other user
+format = "[$user]($style)"
+style_user = "fg:180"
+style_root = "bold fg:178"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style) "
+style = "fg:180"
+
+[time]
+disabled = false
+format = "[ $time]($style)"
+time_format = "%H:%M:%S"
+style = "fg:66"
+
+# ---- prompt_char ----
+[character]
+success_symbol = "[❯](fg:76)"
+error_symbol = "[❯](fg:196)"
+vimcmd_symbol = "[❮](fg:76)"
+vimcmd_replace_one_symbol = "[▶](fg:76)"
+vimcmd_replace_symbol = "[▶](fg:76)"
+vimcmd_visual_symbol = "[V](fg:76)"
