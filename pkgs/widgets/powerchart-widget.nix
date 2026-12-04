@@ -24,6 +24,11 @@ stdenvNoCC.mkDerivation rec {
   postPatch = ''
     substituteInPlace contents/scripts/battery-poll.sh \
       --replace-fail 'if command -v powerprofilesctl >/dev/null 2>&1; then' 'if false; then'
+    # Defaults set here because scripting can't reach the instance inside the system tray.
+    sed -i \
+      -e '/name="refreshInterval"/,/<\/entry>/ s|<default>1</default>|<default>5</default>|' \
+      -e '/name="raplSource"/,/<\/entry>/ s|<default>none</default>|<default>package</default>|' \
+      contents/config/main.xml
   '';
 
   installPhase = ''
