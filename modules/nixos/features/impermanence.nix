@@ -101,6 +101,7 @@
           ".vmware"
           ".zen"
           ".claude"
+          ".claudeb"
           ".gemini"
           ".vibe"
           ".codex"

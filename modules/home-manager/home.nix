@@ -152,7 +152,7 @@
       ./zen.nix
       ./neovim.nix
       ./git.nix
-      ./gimp.nix
+      # ./gimp.nix #sunsetted
       ./obsidian.nix
       ./espanso.nix
       ./steam.nix

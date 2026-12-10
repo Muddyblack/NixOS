@@ -121,6 +121,7 @@
   # hashed every newly built path inline, taxing every switch. The timer does
   # the same dedup weekly instead.
   nix.optimise.automatic = true;
+  nix.optimise.dates = ["weekly"];
 
   # Heavy store jobs must never run "to catch up" on wake. With Persistent=true
   # an overdue timer fires the instant the laptop resumes, so a GC deleting
@@ -151,7 +152,6 @@
   };
 
   environment.sessionVariables = {
-    NIX_CONFIG = "experimental-features = nix-command flakes";
     # cargo defaults to one job per core; debug builds of big crates then
     # saturate the LUKS+btrfs root. Half the cores leaves the desktop room.
     # An explicit `-j N` on the command line still overrides this.
@@ -230,7 +230,6 @@
   # the kernel would silently stop applying the day that changes. The parameter
   # is valid on any kernel and is simply a no-op where zswap is already off.
   boot.kernelParams = lib.mkIf config.zramSwap.enable ["zswap.enabled=0"];
-  boot.tmp.cleanOnBoot = true;
 
   systemd.tmpfiles.rules = [
     "d /mnt/projects 0755 ${username} users -"

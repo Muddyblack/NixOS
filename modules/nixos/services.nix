@@ -15,10 +15,10 @@
 
   services.systembus-notify.enable = true;
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=500M
-    MaxRetentionSec=1month
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "500M";
+    MaxRetentionSec = "1month";
+  };
   services.udisks2.enable = true;
   services.udisks2.mountOnMedia = true;
   services.gvfs.enable = true;
@@ -100,13 +100,25 @@
     }
   ];
 
+  # Passwordless mount/unlock/eject only, from the active local session. Not
+  # format/resize/fstab edits or arbitrary units: services that need starting
+  # without sudo get their own unit-scoped rule in their feature module.
   security.polkit.extraConfig = ''
     polkit.addRule(function(action, subject) {
-      if (action.id.indexOf("org.freedesktop.udisks2.") === 0 ||
-          action.id == "org.freedesktop.systemd1.manage-units") {
-        if (subject.isInGroup("wheel")) {
-          return polkit.Result.YES;
-        }
+      var allowed = [
+        "org.freedesktop.udisks2.filesystem-mount",
+        "org.freedesktop.udisks2.filesystem-mount-system",
+        "org.freedesktop.udisks2.filesystem-unmount-others",
+        "org.freedesktop.udisks2.encrypted-unlock",
+        "org.freedesktop.udisks2.encrypted-unlock-system",
+        "org.freedesktop.udisks2.eject-media",
+        "org.freedesktop.udisks2.eject-media-system",
+        "org.freedesktop.udisks2.power-off-drive",
+        "org.freedesktop.udisks2.power-off-drive-system"
+      ];
+      if (allowed.indexOf(action.id) >= 0 && subject.isInGroup("wheel") &&
+          subject.local && subject.active) {
+        return polkit.Result.YES;
       }
     });
   '';
@@ -120,7 +132,7 @@
     };
   };
 
-  systemd.user.extraConfig = "DefaultTimeoutStopSec=5s";
+  systemd.user.settings.Manager.DefaultTimeoutStopSec = "5s";
   systemd.settings.Manager.DefaultTimeoutStopSec = "10s";
 
   # Steam needs a stable machine-id

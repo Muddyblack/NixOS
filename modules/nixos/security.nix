@@ -102,9 +102,6 @@
     clamtk # GTK front-end; scan and DB update are both user-initiated
   ];
 
-  # Nix security settings
-  nix.settings.trusted-users = ["root" "@wheel"];
-
   # sudo-rs (memory-safe Rust sudo, Trifecta Tech Foundation; Ubuntu's default).
   # Switched 2026-12-02. To go back: set sudo-rs.enable = false, sudo.enable = true
   # and uncomment the classic block below (the two modules are mutually exclusive).

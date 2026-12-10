@@ -100,7 +100,7 @@ bootloader, plymouth theme, `features.desktops.*.enable`) is written by `deploy.
 option default in `modules/nixos/hardware.nix`. There is no `hardware-configuration.nix`; disko
 owns partitioning.
 
-**Two nixpkgs channels.** Everything tracks `nixos-26.05`; an explicit `inherit (unstablePkgs) ...`
+**Two nixpkgs channels.** Everything tracks `nixos-26.11`; an explicit `inherit (unstablePkgs) ...`
 list in the flake overlay pulls specific packages (caelestia-*, vscode, zed-editor, tailscale,
 typst toolchain, …) from unstable. When a package just needs to be newer, add it to that list
 rather than adding a flake input. The overlay also exposes the whole set as `pkgs.unstable`,

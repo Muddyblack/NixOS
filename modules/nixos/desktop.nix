@@ -45,9 +45,10 @@ in {
     user = null;
   };
   services.desktopManager.plasma6.enable = cfg.plasma.enable;
-  # No X11 session left to drive, so its compositor is dead weight.
+  # Plasma 6.8 (NixOS 26.11) defaults this on: Akonadi, KMail, KAddressBook,
+  # Akregator. No PIM use here, so skip the extra daemon and packages.
+  programs.kde-pim.enable = false;
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    kwin-x11
     discover
     kmenuedit # Menu Editor — desktop entries are managed by Nix
   ];
@@ -66,13 +67,6 @@ in {
       else "gtk";
     config.gtk.default = "gtk";
   };
-
-  # NIX_XDG_DESKTOP_PORTAL_DIR gates which portal backends the frontend can
-  # even see; it was defaulting to the per-user profile (hyprland.portal
-  # only), so cosmic/gnome/kde sessions got PortalNotFound for Screenshot and
-  # Settings. Point it at the system profile, which has every backend.
-  systemd.user.services.xdg-desktop-portal.environment.NIX_XDG_DESKTOP_PORTAL_DIR =
-    lib.mkForce "/run/current-system/sw/share/xdg-desktop-portal/portals";
 
   # User avatar for SDDM
   services.accounts-daemon.enable = true;

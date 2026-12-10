@@ -105,8 +105,9 @@
       "--border"
       "--info=inline"
     ];
-    fileWidgetCommand = "fd --type f --hidden --follow --exclude .git";
-    changeDirWidgetCommand = "fd --type d --hidden --follow --exclude .git";
+    fileWidget.command = "fd --type f --hidden --follow --exclude .git";
+    changeDirWidget.command = "fd --type d --hidden --follow --exclude .git";
+    historyWidget.command = "";
   };
 
   # Force zsh in nix develop shells

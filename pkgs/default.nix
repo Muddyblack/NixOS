@@ -64,7 +64,6 @@ in {
   # ═══════════════════════════════════════════════════════════════════════════
   # APPS - Custom applications
   # ═══════════════════════════════════════════════════════════════════════════
-  portmaster = final.callPackage ./apps/portmaster.nix {};
   drwrap = final.callPackage ./drwrap.nix {};
   software-library = final.callPackage ./software-library.nix {};
   whatsapp = final.callPackage ./apps/whatsapp.nix {};

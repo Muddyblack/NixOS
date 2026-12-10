@@ -14,6 +14,7 @@
 
     rustnet
     netscanner
+    iw
     quickemu
 
     exfatprogs

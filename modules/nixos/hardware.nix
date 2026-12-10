@@ -4,6 +4,8 @@
   config,
   ...
 }: {
+  imports = [./refind];
+
   options.bootloader = lib.mkOption {
     type = lib.types.enum ["grub" "refind" "systemd-boot"];
     # Bare safety-net fallback only (used when no deploy-config.nix exists).
@@ -48,59 +50,17 @@
     boot.loader.efi.canTouchEfiVariables = true;
     boot.loader.efi.efiSysMountPoint = "/boot";
 
-    # rEFInd (UEFI only, opt-in via bootloader = "refind")
-    boot.loader.refind = lib.mkIf useRefind {
+    # systemd-boot: the loader for bootloader = "systemd-boot", and the one behind
+    # the themed rEFInd menu for bootloader = "refind" (see ./refind/default.nix).
+    boot.loader.systemd-boot = lib.mkIf (useSystemdBoot || useRefind) {
       enable = true;
-      # ESP is 2G and rEFInd copies each generation's kernel+initrd onto it;
-      # keep this capped so a kernel bump can't fill the partition mid-install.
-      maxGenerations = 5;
-      # scanfor manual: show only our themed NixOS entries (keeps the systemd-boot
-      # backup from showing up as a duplicate); graphics mode + theme assets follow.
-      extraConfig = ''
-        timeout 0
-        textonly false
-        scanfor manual
-        screensaver 300
-        extra_kernel_version_strings linux-nixos
-
-        hideui singleuser,hints,arrows,badges
-        icons_dir /EFI/refind/themes/refind-minimal/icons
-        big_icon_size 128
-        small_icon_size 48
-        banner /EFI/refind/themes/refind-minimal/background.png
-        banner_scale fillscreen
-        selection_big /EFI/refind/themes/refind-minimal/selection_big.png
-        selection_small /EFI/refind/themes/refind-minimal/selection_small.png
-        showtools shell,firmware,reboot,shutdown
-      '';
-    };
-
-    # The installer wipes anything it didn't write and runs before activation, so
-    # (re)install the theme and patch refind.conf here: newest generation default,
-    # plus a NixOS icon on each entry (otherwise entries fall back to a folder icon).
-    system.activationScripts.refind-theme-install = lib.mkIf useRefind (
-      lib.stringAfter ["specialfs"] ''
-        dest="/boot/EFI/refind/themes/refind-minimal"
-        mkdir -p "$dest"
-        ${pkgs.rsync}/bin/rsync -a --delete ${pkgs.refind-theme-minimal}/. "$dest/"
-
-        cfg="/boot/EFI/refind/refind.conf"
-        if [ -f "$cfg" ]; then
-          ${pkgs.gnused}/bin/sed -i 's/^default_selection [0-9]\+$/default_selection 1/' "$cfg"
-          if ! grep -q "os_nixos.png" "$cfg"; then
-            ${pkgs.gnused}/bin/sed -i \
-              '/loader \/efi\/refind\/kernels\//a\  icon /EFI/refind/themes/refind-minimal/icons/os_nixos.png' \
-              "$cfg"
-          fi
-        fi
-      ''
-    );
-
-    # systemd-boot (UEFI; opt-in via bootloader = "systemd-boot")
-    boot.loader.systemd-boot = lib.mkIf useSystemdBoot {
-      enable = true;
-      configurationLimit = 10;
+      # Each generation's kernel+initrd is ~110M (the Plymouth frames live in the
+      # initrd). disko creates a 2G ESP, but older installs (this laptop) have 1G,
+      # where 10 could fill it mid-install.
+      configurationLimit = 5;
       consoleMode = "auto";
+      # No kernel command-line editing from the boot menu (init=/bin/sh and co.).
+      editor = false;
     };
 
     # GRUB (opt-in via bootloader = "grub"); disabled for the other loaders
@@ -178,7 +138,6 @@
       # Only build the selected theme to save build time and disk space
       themePackages = [availableThemes.${selectedTheme}];
     };
-    boot.initrd.systemd.enable = true;
     boot.kernelParams = [
       "quiet"
       "splash"
@@ -194,7 +153,6 @@
       "acpi_backlight=native"
     ];
     boot.consoleLogLevel = 0;
-    boot.initrd.verbose = false;
 
     hardware.cpu.intel.updateMicrocode = lib.mkDefault true;
     hardware.cpu.amd.updateMicrocode = lib.mkDefault true;

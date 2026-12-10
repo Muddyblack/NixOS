@@ -2,7 +2,7 @@
   description = "NixOS Configuration";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     disko = {
@@ -11,7 +11,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -144,7 +144,7 @@
           inputs.nix-flatpak.nixosModules.nix-flatpak
           hostModule
           home-manager.nixosModules.home-manager
-          ({pkgs, ...}: {
+          (_: {
             nixpkgs.overlays = [
               (import ./pkgs inputs)
               # inputs.nix-cachyos-kernel.overlays.pinned  # see nix-cachyos-kernel input
@@ -201,7 +201,8 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-              backupCommand = "${pkgs.coreutils}/bin/rm -rf";
+              backupFileExtension = "hm-bak";
+              overwriteBackup = true;
               users.${username} = import ./modules/home-manager/home.nix;
               extraSpecialArgs = {inherit inputs username;};
 

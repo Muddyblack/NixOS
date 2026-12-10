@@ -13,7 +13,7 @@
     # sunsetting: ../../modules/nixos/features/stirling-pdf.nix (replaced by pdfcraft)
     ../../modules/nixos/features/firefly-iii.nix
     # ../../modules/nixos/features/paperless.nix
-    ../../modules/nixos/features/portmaster.nix
+    ../../modules/nixos/features/portmaster-captive-portal.nix
     ../../modules/nixos/features/tailscale.nix
     ../../modules/nixos/features/keyring.nix
     ../../modules/nixos/features/localsend.nix
@@ -51,11 +51,10 @@
     package = pkgs.wireshark;
   };
   users.users.${username}.extraGroups = ["wireshark"];
-  # features.stirling-pdf.enable = true;
   features.firefly-iii.enable = true;
   # features.paperless.enable = true;
-  features.portmaster.enable = true;
-  features.tailscale.enable = true;
+  services.portmaster.enable = true;
+  features.tailscale.enable = false;
   features.keyring.enable = true;
   features.localsend.enable = true;
   features.power.enable = true;
@@ -68,7 +67,7 @@
   };
 
   security.wrappers.netscanner = {
-    source = "${pkgs.netscanner}/bin/netscanner";
+    source = "${pkgs.netscanner}/bin/.netscanner-wrapped";
     capabilities = "cap_net_raw,cap_net_admin=eip";
     owner = "root";
     group = "root";
@@ -77,6 +76,6 @@
   # Additional home-manager packages and config for the full profile
   home-manager.users.${username} = {
     imports = [./home-packages.nix];
-    programs.gimp-photogim.enable = true;
+    # programs.gimp-photogim.enable = true; #sunsetted
   };
 }

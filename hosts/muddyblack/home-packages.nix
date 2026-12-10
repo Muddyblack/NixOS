@@ -15,12 +15,12 @@
     "claude-code"
     "cline"
     "codex"
-    "cursor-cli"
-    "github-copilot-cli"
+    # "cursor-cli"
+    # "github-copilot-cli"
     "google-antigravity-cli"
     "grok-build"
     # "grok-bot"
-    "junie"
+    # "junie"
     "kiro-cli"
     # "mistral-vibe" # vibe-rs test build segfaults rustc
     "opencode"
@@ -28,15 +28,11 @@
 
   home.packages = with pkgs; [
     # Media & Desktop
-    # freetube
     localsend
     kdePackages.kdenlive
 
-    # Development & API tools
-    # bruno
-
     # Wine/compatibility
-    (pkgs.bottles.override {removeWarningPopup = true;})
+    # (pkgs.bottles.override {removeWarningPopup = true;}) #sunsetted
 
     # File sync
     syncthing
@@ -59,7 +55,7 @@
     gh-dash
     serie
     gource
-    devenv
+    # devenv
 
     # File management
     czkawka
@@ -69,19 +65,16 @@
     exiftool
 
     # Communication
-    # discord — now installed sandboxed via Flatpak (features/flatpak.nix)
     google-chrome
     thunderbird
-    whatsapp
     muxus
 
     # Documents
-    onlyoffice-desktopeditors
+    # onlyoffice-desktopeditors #sunsetted
     obsidian
     portfolio
     firefly-iii-app
-    # paperless-ngx-ui
-    # stirling-pdf-ui # sunsetting
+    # paperless-ngx-ui # too heavy build time
     craftApps.pdfcraft
     craftApps.photocraft
     craftApps.vectorcraft
@@ -94,7 +87,6 @@
     craftApps.soundcraft
 
     # Networking
-    motrix
     rustscan
     nmap
     aircrack-ng
@@ -113,8 +105,7 @@
 
     # Containers
     distrobox
-    boxbuddy
-    unstable.podman-desktop # stable pins EOL electron_42
+    podman-desktop
     podman-compose
     podman-tui
     dive
@@ -136,11 +127,9 @@
     dos2unix
 
     # Media players & apps
-    # vlc # removed 2026-12-02: mpv covers playback (1.4 GiB)
     clock-rs
     termdown
     keepassxc
-    # bitwarden-desktop
     veracrypt
 
     # Audio & music
@@ -156,7 +145,7 @@
     imagemagick
     upscayl
     curtail
-    # davinci-resolve
+    # davinci-resolve #sunsetted
     # drwrap
     mediainfo
 
@@ -182,19 +171,19 @@
     rapidraw
 
     # Design & creative
-    # krita
     blender
     inkscape
-    # lunacy
     eyedropper
-    displaycal
+    # krita
+    # lunacy
+    # displaycal
     # f3d
 
-    (gimp-with-plugins.override {
-      plugins = with gimpPlugins; [
-        resynthesizer
-        gmic
-      ];
-    })
+    # (gimp-with-plugins.override {
+    #   plugins = with gimpPlugins; [
+    #     resynthesizer
+    #     gmic
+    #   ];
+    # }) #sunsetted
   ];
 }

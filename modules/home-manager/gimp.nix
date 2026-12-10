@@ -1,5 +1,5 @@
 # GIMP — PhotoGIMP Configuration
-# Transforms GIMP 3.0 to look and behave like Adobe Photoshop:
+# Transforms GIMP 3.2 to look and behave like Adobe Photoshop:
 #   - Photoshop keyboard shortcuts (Ctrl+T, Ctrl+Shift+N, etc.)
 #   - Single-window mode with Photoshop-style panel layout
 #   - Dark theme, compact tool options
@@ -13,10 +13,10 @@
 
   config = lib.mkIf config.programs.gimp-photogim.enable {
     # ─────────────────────────────────────────────────────────────────────────
-    # GIMP 3.0 — Photoshop-style keyboard shortcuts
+    # GIMP 3.2 — Photoshop-style keyboard shortcuts
     # ─────────────────────────────────────────────────────────────────────────
-    xdg.configFile."GIMP/3.0/shortcutsrc".text = ''
-      # PhotoGIMP-style Photoshop keyboard shortcuts for GIMP 3.0
+    xdg.configFile."GIMP/3.2/shortcutsrc".text = ''
+      # PhotoGIMP-style Photoshop keyboard shortcuts for GIMP 3.2
       # Mapped to match Adobe Photoshop behavior as closely as possible
 
       (action "file-new" "<Primary>n")
@@ -114,9 +114,9 @@
     '';
 
     # ─────────────────────────────────────────────────────────────────────────
-    # GIMP 3.0 — Photoshop-like preferences
+    # GIMP 3.2 — Photoshop-like preferences
     # ─────────────────────────────────────────────────────────────────────────
-    xdg.configFile."GIMP/3.0/gimprc".text = ''
+    xdg.configFile."GIMP/3.2/gimprc".text = ''
       # PhotoGIMP-style preferences
 
       # Single-window mode (like Photoshop)
@@ -169,9 +169,9 @@
     '';
 
     # ─────────────────────────────────────────────────────────────────────────
-    # GIMP 3.0 — Tool presets (Photoshop-like defaults)
+    # GIMP 3.2 — Tool presets (Photoshop-like defaults)
     # ─────────────────────────────────────────────────────────────────────────
-    xdg.configFile."GIMP/3.0/toolrc".text = ''
+    xdg.configFile."GIMP/3.2/toolrc".text = ''
       # PhotoGIMP tool configuration
       # Brush tool defaults similar to Photoshop
 
