@@ -2,6 +2,7 @@
   programs.git = {
     enable = true;
     package = pkgs.gitFull;
+    lfs.enable = true;
     settings = {
       user.name = "Muddyblack";
       user.email = "70057554+Muddyblack@users.noreply.github.com";

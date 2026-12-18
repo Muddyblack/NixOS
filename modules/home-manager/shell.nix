@@ -110,15 +110,14 @@
     historyWidget.command = "";
   };
 
-  # Force zsh in nix develop shells
-  programs.bash = {
+  # zsh inside nix-shell / nix develop. nix-your-shell wraps both commands so they
+  # start zsh *after* the shell environment is set up. (The old `exec zsh` in
+  # .bashrc ran before legacy nix-shell had added the shell.nix packages to PATH.)
+  programs.nix-your-shell = {
     enable = true;
-    initExtra = ''
-      if [[ -n "$IN_NIX_SHELL" && -z "$DIRENV_IN_ENVRC" ]]; then
-        exec zsh
-      fi
-    '';
+    enableZshIntegration = true;
   };
+  programs.bash.enable = true;
 
   programs.nix-index = {
     enable = true;

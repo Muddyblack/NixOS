@@ -53,7 +53,17 @@
   users.users.${username}.extraGroups = ["wireshark"];
   features.firefly-iii.enable = true;
   # features.paperless.enable = true;
-  services.portmaster.enable = true;
+  services.portmaster = {
+    enable = true;
+    # Global outbound rules (country codes, evaluated top to bottom).
+    # Note: declaring settings makes the module own Portmaster's config.json.
+    settings."filter/endpoints" = [
+      "- RU"
+      "- BY"
+      "- KP"
+      "- IR"
+    ];
+  };
   features.tailscale.enable = false;
   features.keyring.enable = true;
   features.localsend.enable = true;
