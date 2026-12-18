@@ -489,6 +489,7 @@ in {
       "services/software-library.desktop"._launch = "Meta+A";
       "services/clipboard-history.desktop"._launch = "Meta+Shift+V";
       "services/dictation-toggle.desktop"._launch = "Meta+Ctrl+X";
+      "services/sleep-inhibit.desktop"._launch = "Meta+Ctrl+Z";
       "services/capture-menu.desktop"._launch = "Meta+Ctrl+C";
       "services/capture-ocr.desktop"._launch = "Meta+Shift+T";
       "services/capture-qr.desktop"._launch = "Meta+Shift+Q";

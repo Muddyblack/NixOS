@@ -318,6 +318,7 @@ in {
         "$mod CTRL, C, exec, desktop-capture menu"
         "$mod CTRL, period, exec, media-transcode"
         "$mod CTRL, X, exec, voxtype record toggle"
+        "$mod CTRL, Z, exec, sleep-inhibit"
         ", F9, exec, voxtype record start"
         "$mod, T, exec, $terminal"
         "CTRL ALT, T, exec, dolphin-open-terminal"

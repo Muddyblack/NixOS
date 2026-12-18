@@ -138,6 +138,7 @@
       ./capture.nix
       ./clipboard.nix
       ./dictation.nix
+      ./sleep-inhibit.nix
       ./widgets.nix
       ./theme.nix
       ./shell.nix

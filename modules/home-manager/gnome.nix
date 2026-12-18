@@ -111,6 +111,7 @@ in {
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/"
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/software-library/"
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/dictation/"
+        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/sleep-inhibit/"
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/capture-menu/"
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/capture-record/"
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/capture-ocr/"
@@ -135,6 +136,12 @@ in {
       name = "Toggle Dictation";
       command = "${pkgs.voxtype}/bin/voxtype record toggle";
       binding = "<Super><Control>x";
+    };
+
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/sleep-inhibit" = {
+      name = "Toggle Sleep Block";
+      command = "sleep-inhibit";
+      binding = "<Super><Control>z";
     };
 
     "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/capture-menu" = {

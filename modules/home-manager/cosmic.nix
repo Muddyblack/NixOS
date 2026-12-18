@@ -259,6 +259,10 @@ in {
           action = spawn "${pkgs.voxtype}/bin/voxtype record toggle";
         }
         {
+          key = "Super+Ctrl+Z";
+          action = spawn "sleep-inhibit";
+        }
+        {
           key = "Super+Ctrl+C";
           action = spawn "desktop-capture menu";
         }
