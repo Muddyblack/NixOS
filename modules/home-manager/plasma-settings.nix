@@ -73,7 +73,7 @@
           vertical = 528;
         };
         size = {
-          width = 232;
+          width = 240;
           height = 192;
         };
       }
@@ -88,11 +88,11 @@
           bgColor = "#800d0f1a";
         };
         position = {
-          horizontal = 264;
+          horizontal = 272;
           vertical = 528;
         };
         size = {
-          width = 232;
+          width = 240;
           height = 192;
         };
       }

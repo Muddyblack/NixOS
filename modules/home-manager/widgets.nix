@@ -14,7 +14,7 @@ in {
       // {default = true;};
     plasmaAudioVisualizer.enable = lib.mkEnableOption "Plasma Audio Visualizer widget" // {default = true;};
     glassySystemMonitor.enable = lib.mkEnableOption "Glassy System Monitor widgets" // {default = true;};
-    kscreen.enable = lib.mkEnableOption "KScreen widget" // {default = true;};
+    kscreen.enable = lib.mkEnableOption "KScreen widget";
     weather.enable = lib.mkEnableOption "Advanced Weather widget" // {default = true;};
     tidesi.enable = lib.mkEnableOption "Tidesi AI usage monitor widget" // {default = true;};
     tagesschau.enable = lib.mkEnableOption "Tagesschau news widget" // {default = true;};

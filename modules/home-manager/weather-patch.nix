@@ -75,18 +75,18 @@
         "activeLocation|''${active_loc}" \
         "savedLocations|''${saved_locs}" \
         "alertNotificationsEnabled|''${notification_enabled}" \
+        "alertNotificationsRepeatEnabled|false" \
         "notificationTodayEnabled|''${notification_enabled}" \
-        "notificationTomorrowEnabled|''${notification_enabled}" \
+        "notificationTomorrowEnabled|false" \
         "notificationRainEnabled|''${notification_enabled}" \
         "notificationSnowEnabled|''${notification_enabled}" \
-        "notificationUvEnabled|''${notification_enabled}" \
-        "notificationSpaceWeatherEnabled|''${notification_enabled}"
+        "notificationUvEnabled|false" \
+        "notificationSpaceWeatherEnabled|false"
       do
         key="''${key_val%%|*}"
         val="''${key_val##*|}"
-        # Skip keys that already hold the value. This service runs whenever
-        # appletsrc changes, and rewriting it (plus the reload below) changes
-        # it again, which used to retrigger the service until systemd gave up.
+        # Skip keys that already hold the value. Plasma Manager can
+        # rebuild panels at login, when this service also runs.
         cur=$(${kread} --file "$appletsrc" \
           --group Containments --group "$cid" \
           --group Applets      --group "$aid" \
@@ -158,15 +158,13 @@ in {
 
   systemd.user.paths.weather-location-patch = lib.mkIf cfg.weather.enable {
     Unit = {
-      Description = "Watch appletsrc and re-apply weather location";
+      Description = "Re-apply weather settings after Plasma Manager rebuilds panels";
       After = ["graphical-session.target"];
       PartOf = ["graphical-session.target"];
       ConditionEnvironment = "XDG_CURRENT_DESKTOP=KDE";
     };
     Path = {
-      # Not PathExists: the file always exists, so that retriggered the service
-      # the moment it finished. The service itself already runs once at login.
-      PathChanged = "%h/.config/plasma-org.kde.plasma.desktop-appletsrc";
+      PathChanged = "%h/.local/share/plasma-manager/last_run_desktop_script_panels";
       Unit = "weather-location-patch.service";
     };
     Install.WantedBy = ["graphical-session.target"];
