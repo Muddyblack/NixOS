@@ -189,6 +189,19 @@
                 google-antigravity-ide =
                   (inputs.antigravity-nix.packages.${prev.stdenv.hostPlatform.system}.google-antigravity-ide-no-fhs).overrideAttrs
                   (old: {
+                    postInstall = let
+                      watcherArchive = prev.fetchurl {
+                        url = "https://registry.npmjs.org/@parcel/watcher-linux-x64-glibc/-/watcher-linux-x64-glibc-2.5.6.tgz";
+                        hash = "sha256-Q+7S9Wx7M9Mhcs95UT6Ae0WI7MTgXVOjBtePxsNWpC4=";
+                      };
+                    in
+                      (old.postInstall or "")
+                      + ''
+                        watcher="$out/lib/google-antigravity-ide/resources/app/node_modules/@parcel/watcher"
+                        if [ -f "$watcher/package.json" ] && [ "$(${prev.jq}/bin/jq -r .version "$watcher/package.json")" = 2.5.1 ]; then
+                          tar -xOf ${watcherArchive} package/watcher.node > "$watcher/build/Release/watcher.node"
+                        fi
+                      '';
                     postFixup =
                       (old.postFixup or "")
                       + ''

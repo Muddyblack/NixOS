@@ -32,7 +32,9 @@
       packages = [
         "com.github.tchx84.Flatseal" # per-app permission editor
         "com.discordapp.Discord" # chat client (replaces the native pkg)
+        "io.gitlab.metadatacleaner.metadatacleaner" # metadata removal (untrusted-file parser; avoids mat2 build)
       ];
+      overrides."io.gitlab.metadatacleaner.metadatacleaner".Context.shared = ["!network"];
       # nix-flatpak defaults the Flathub remote already; listed explicitly so
       # the source of these appIDs is obvious.
       remotes = [

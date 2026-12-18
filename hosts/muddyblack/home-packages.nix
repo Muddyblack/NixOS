@@ -59,7 +59,6 @@
 
     # File management
     czkawka
-    metadata-cleaner
     bleachbit
     peazip
     exiftool

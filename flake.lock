@@ -158,11 +158,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793796810,
-        "narHash": "sha256-x02JX1kciccyZGmg0+OSFgdEjEshqY64pwiYimiKmNE=",
+        "lastModified": 1797602908,
+        "narHash": "sha256-cReC4ICeiYdIXzJinjzm7ZzvyqoRdjHkb4lTY4IylDA=",
         "owner": "Muddyblack",
         "repo": "kde-gitpulse",
-        "rev": "98f68c8f6bda1d3be80c7f6e0725f1e46a019367",
+        "rev": "a4045d44170956e0ad6df3390031c261ef0a48e5",
         "type": "github"
       },
       "original": {
@@ -178,11 +178,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795208234,
-        "narHash": "sha256-PnasGJ/Mgsk7+E5BkJKwzCbUImBSbhrOOT2WYicM6rE=",
+        "lastModified": 1797606133,
+        "narHash": "sha256-GdU9N1UHVTCUmirqCStPB27k39pHGH7rDbHRiHwfkes=",
         "owner": "Muddyblack",
         "repo": "kde-glassy-system-monitor",
-        "rev": "ccd5cc5ce87c6e40aca0e0ade6989b47d45ad3ea",
+        "rev": "eb0bbdc18e3bd9bc241a6bd31f9f456ec61aea18",
         "type": "github"
       },
       "original": {
@@ -297,11 +297,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795588807,
-        "narHash": "sha256-3Wyl02hgqH3yob2ylpAJ7u0l5UPzuMKpuA9cn7qwwvc=",
+        "lastModified": 1797604723,
+        "narHash": "sha256-b78VOxS9v8+vNvV1aTOlG+6RWnX+HEVTLtuWNwuGZEc=",
         "owner": "Muddyblack",
         "repo": "nixdatifier",
-        "rev": "4dd983a89071d0c6435abc6af3a554f99424bab8",
+        "rev": "d20fab06853235fc912c09b1517878a804da3a27",
         "type": "github"
       },
       "original": {
@@ -359,11 +359,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794462893,
-        "narHash": "sha256-65EUZL4LquzRLn9JychYYbmrMuc549QzU4pmEMVr7Ac=",
+        "lastModified": 1797603683,
+        "narHash": "sha256-0G1/Vfa8vLfUJP/kFSrTnSgqFUb0ZC9VeuZ0QUMDCGk=",
         "owner": "Muddyblack",
         "repo": "audio-wave-visualizer",
-        "rev": "2e53549d6fdf78de917b83144d1afa5c2d077b5e",
+        "rev": "a680b37c6786196144226f5f6747c3560984425f",
         "type": "github"
       },
       "original": {
@@ -460,11 +460,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795201814,
-        "narHash": "sha256-d9pkw/eStYjioNyTaE8GtAU2vuTAfjYsojkQJRWm4Bo=",
+        "lastModified": 1797602895,
+        "narHash": "sha256-nHW6qccDw3O0bSp3TZpj3daaTn12IiCz4XeoKlj1sN0=",
         "owner": "Muddyblack",
         "repo": "kde-tagesschau-rss-widget",
-        "rev": "c33fa463d64913ce4f2f54d877f6160117011e8e",
+        "rev": "2cbd2535ae7f13a4d1eb1803e07a8773474d7034",
         "type": "github"
       },
       "original": {
@@ -480,11 +480,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796936887,
-        "narHash": "sha256-zZHI+Rh8ifCxTNYhDGUFi74i0dkWMMbWUSNmFXa9pME=",
+        "lastModified": 1797604519,
+        "narHash": "sha256-mAy/B2eAVSU8HPUwOdLAFNlHvMwAHpOw1ulekpGOFLw=",
         "owner": "Muddyblack",
         "repo": "tidesi",
-        "rev": "2feb7597305ec6c52679f3a29618fff60f5e15ae",
+        "rev": "3cd2a847c9ec8003f4b9f96735834b00b39e150c",
         "type": "github"
       },
       "original": {
