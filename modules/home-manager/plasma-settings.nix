@@ -274,16 +274,14 @@
               scaleToFit = false;
             };
             items = {
-              shown =
-                [
-                  "org.kde.plasma.notifications"
-                  "org.kde.plasma.volume"
-                  "org.kde.plasma.bluetooth"
-                  "org.kde.plasma.networkmanagement"
-                ]
-                ++ (lib.optional cfg.powerchart.enable "org.kde.plasma.batterymonitor-boero");
-              hidden = [
+              shown = [
+                "org.kde.plasma.notifications"
+                "org.kde.plasma.volume"
+                "org.kde.plasma.bluetooth"
+                "org.kde.plasma.networkmanagement"
                 "org.kde.plasma.battery"
+              ];
+              hidden = [
                 "org.kde.plasma.brightness"
                 "org.kde.plasma.clipboard"
                 "org.kde.plasma.devicenotifier"
@@ -317,45 +315,53 @@
     hiding = "dodgewindows";
     alignment = "center";
     opacity = "translucent";
-    widgets =
-      (lib.optional cfg.overview.enable "com.himdek.kde.plasma.overview")
-      ++ [
-        {
-          iconTasks = {
-            launchers = [
-              "applications:antigravity.desktop"
-              "applications:antigravity-ide.desktop"
-              "applications:code.desktop"
-              "applications:zen.desktop"
-            ];
-            appearance = {
-              showTooltips = true;
-              highlightWindows = true;
-              indicateAudioStreams = true;
-              fill = false;
+    widgets = [
+      {
+        iconTasks = {
+          launchers = [
+            "applications:kwin-overview.desktop"
+            "applications:antigravity.desktop"
+            "applications:antigravity-ide.desktop"
+            "applications:code.desktop"
+            "applications:zen.desktop"
+          ];
+          appearance = {
+            showTooltips = true;
+            highlightWindows = true;
+            indicateAudioStreams = true;
+            fill = false;
+          };
+          behavior = {
+            grouping = {
+              method = "byProgramName";
+              clickAction = "showPresentWindowsEffect";
             };
-            behavior = {
-              grouping = {
-                method = "byProgramName";
-                clickAction = "showPresentWindowsEffect";
-              };
-              minimizeActiveTaskOnClick = true;
-              middleClickAction = "newInstance";
-              wheel = {
-                switchBetweenTasks = true;
-                ignoreMinimizedTasks = true;
-              };
+            minimizeActiveTaskOnClick = true;
+            middleClickAction = "newInstance";
+            wheel = {
+              switchBetweenTasks = true;
+              ignoreMinimizedTasks = true;
             };
           };
-        }
-        {
-          name = "org.kde.plasma.folder";
-          config.General.url = "file://${config.home.homeDirectory}/Downloads";
-        }
-        "org.kde.plasma.trash"
-      ];
+        };
+      }
+      {
+        name = "org.kde.plasma.folder";
+        config.General.url = "file://${config.home.homeDirectory}/Downloads";
+      }
+      "org.kde.plasma.trash"
+    ];
   };
 in {
+  xdg.desktopEntries.kwin-overview = {
+    name = "Overview";
+    comment = "Toggle Overview";
+    icon = "dialog-layers";
+    exec = "${pkgs.systemd}/bin/busctl --user call org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component invokeShortcut s Overview";
+    startupNotify = false;
+    noDisplay = true;
+  };
+
   programs.plasma = {
     enable = true;
     immutableByDefault = false;

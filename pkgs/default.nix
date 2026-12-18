@@ -11,11 +11,9 @@ in {
   # ═══════════════════════════════════════════════════════════════════════════
   kde-modern-clock = final.callPackage ./widgets/modern-clock.nix {};
   modern-clock-hyprland = final.callPackage ./widgets/modern-clock-hyprland {};
-  kde-overview-widget = final.callPackage ./widgets/overview-widget.nix {};
   tidesi = upstreamWidget inputs.tidesi;
   # Upstream also exports the Quickshell panel with its tray helper.
   tidesi-hyprland = inputs.tidesi.packages.${final.stdenv.hostPlatform.system}.hyprland;
-  kde-powerchart = final.callPackage ./widgets/powerchart-widget.nix {};
   advanced-weather-widget = final.callPackage ./widgets/advanced-weather-widget.nix {};
   nixdatifier = upstreamWidget inputs.nixdatifier;
   # Upstream also exports a standalone Hyprland/Quickshell panel package.

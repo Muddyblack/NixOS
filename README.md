@@ -103,9 +103,6 @@ In the first few weeks, I managed to like break the system three times a day and
 **Advanced Weather**
 <img src="docs/readme/weather_widget.png" width="100%" alt="Advanced Weather Widget" />
 
-**Battery & Power Consumption Graph**
-<img src="docs/readme/battery_widget.png" width="100%" alt="Battery Widget Screenshot" />
-
 </details>
 
 
@@ -150,7 +147,7 @@ In the first few weeks, I managed to like break the system three times a day and
 | **Shell** | Zsh · Starship |
 | **Terminal** | Ghostty |
 | **Bar** | Caelestia Shell |
-| **Widgets** | Glassy System Monitor · AI Usage · Nixdatifier · GitPulse · Tagesschau · Plasma Audio Visualizer · Advanced Weather · Powerchart |
+| **Widgets** | Glassy System Monitor · AI Usage · Nixdatifier · GitPulse · Tagesschau · Plasma Audio Visualizer · Advanced Weather |
 | **Browser** | Zen Browser |
 | **Editor** | Neovim (LazyVim) · Antigravity · Zed |
 | **File Manager** | Yazi · Dolphin |
@@ -492,6 +489,8 @@ systemctl --user start plasma-layout-rebuild
 
 > This backs up your current layout, wipes Plasma's cache, and re-applies everything from config. Use it whenever widgets drift or don't appear after a rebuild.
 
+The first icon on each bottom dock opens KWin’s built-in Overview (`Meta + W`) through a native desktop launcher.
+
 ### Custom KDE Plasma Widgets
 
 Our environment features a suite of highly-polished custom and third-party widgets integrated into the panel and desktop:
@@ -503,9 +502,7 @@ Our environment features a suite of highly-polished custom and third-party widge
 - **[Tagesschau](https://github.com/Muddyblack/kde-tagesschau-rss-widget)** — News and finance feeds in a panel widget.
 - **[Plasma Audio Visualizer](https://github.com/Muddyblack/audio-wave-visualizer)** — Smooth, GPU-friendly visualizer powered by `cava` to show audio waveform feedback.
 - **[Advanced Weather Widget](https://github.com/pnedyalkov91/advanced-weather-widget)** — Advanced weather forecast widget with radar and detailed popup tracking.
-- **[Powerchart Widget](https://github.com/jboero/kde-plasmoid-powerchart)** — Real-time power consumption and battery statistics graphing.
 - **[Modern Clock](https://github.com/prayag2/kde_modernclock)** — Desktop clock widget featuring modern typography.
-- **[Overview Widget](https://github.com/HimDek/Overview-Widget-for-Plasma)** — Workspace overview utility on the dock launcher.
 
 ---
 
@@ -614,13 +611,11 @@ Adding a new secret:
 | [Colorful Icon Theme](https://github.com/L4ki/Colorful-Plasma-Themes) | L4ki |
 | [Iridescent Plasma Style](https://github.com/ddh4r4m/Iridescent) | ddh4r4m |
 | [Utterly Round Plasma Style](https://github.com/HimDek/Utterly-Round-Plasma-Style) | HimDek |
-| [Overview Widget](https://github.com/HimDek/Overview-Widget-for-Plasma) | HimDek |
 | [Modern Clock Widget](https://github.com/prayag2/kde_modernclock) | prayag2 |
 | [Glassy System Monitor](https://github.com/Muddyblack/kde-glassy-system-monitor) | muddyblack |
 | [Tidesi](https://github.com/Muddyblack/tidesi) | muddyblack |
 | [Nixdatifier](https://github.com/Muddyblack/nixdatifier) | muddyblack |
 | [Advanced Weather Widget](https://github.com/pnedyalkov91/advanced-weather-widget) | pnedyalkov91 |
-| [Powerchart Widget](https://github.com/jboero/kde-plasmoid-powerchart) | jboero |
 | [Plasma Audio Visualizer](https://github.com/Muddyblack/audio-wave-visualizer) | muddyblack |
 | [GitPulse](https://github.com/Muddyblack/kde-gitpulse) | muddyblack |
 | [Audio Wave Widget](https://github.com/zayronxio/Audio-Wave-Widget) | zayronxio (inspiration) |

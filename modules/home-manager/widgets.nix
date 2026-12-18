@@ -7,7 +7,6 @@
   cfg = config.desktop.widgets;
 in {
   options.desktop.widgets = {
-    powerchart.enable = lib.mkEnableOption "Powerchart battery monitor widget" // {default = true;};
     modernClock.enable = lib.mkEnableOption "Modern Clock widget" // {default = true;};
     # Plasma keeps the plasmoid's plain white either way.
     modernClock.wallpaperColors =
@@ -16,7 +15,6 @@ in {
     plasmaAudioVisualizer.enable = lib.mkEnableOption "Plasma Audio Visualizer widget" // {default = true;};
     glassySystemMonitor.enable = lib.mkEnableOption "Glassy System Monitor widgets" // {default = true;};
     kscreen.enable = lib.mkEnableOption "KScreen widget" // {default = true;};
-    overview.enable = lib.mkEnableOption "KDE Overview widget" // {default = true;};
     weather.enable = lib.mkEnableOption "Advanced Weather widget" // {default = true;};
     tidesi.enable = lib.mkEnableOption "Tidesi AI usage monitor widget" // {default = true;};
     tagesschau.enable = lib.mkEnableOption "Tagesschau news widget" // {default = true;};
@@ -33,9 +31,7 @@ in {
     };
 
     home.packages =
-      (lib.optional cfg.powerchart.enable pkgs.kde-powerchart)
-      ++ (lib.optional cfg.modernClock.enable pkgs.kde-modern-clock)
-      ++ (lib.optional cfg.overview.enable pkgs.kde-overview-widget)
+      (lib.optional cfg.modernClock.enable pkgs.kde-modern-clock)
       ++ (lib.optional cfg.plasmaAudioVisualizer.enable pkgs.plasma-audio-visualizer)
       ++ (lib.optional cfg.tagesschau.enable pkgs.tagesschau-widget)
       ++ (lib.optional cfg.tidesi.enable pkgs.tidesi)
@@ -44,13 +40,7 @@ in {
       ++ (lib.optional cfg.gitpulse.enable pkgs.kde-gitpulse);
 
     xdg.dataFile =
-      (lib.optionalAttrs cfg.powerchart.enable {
-        "plasma/plasmoids/org.kde.plasma.batterymonitor-boero" = {
-          source = "${pkgs.kde-powerchart}/share/plasma/plasmoids/org.kde.plasma.batterymonitor-boero";
-          force = true;
-        };
-      })
-      // (lib.optionalAttrs cfg.glassySystemMonitor.enable {
+      (lib.optionalAttrs cfg.glassySystemMonitor.enable {
         "plasma/plasmoids/org.muddyblack.glassySystemMonitor" = {
           source = "${pkgs.glassy-system-monitor}/share/plasma/plasmoids/org.muddyblack.glassySystemMonitor";
           force = true;
@@ -59,12 +49,6 @@ in {
       // (lib.optionalAttrs cfg.modernClock.enable {
         "plasma/plasmoids/com.github.prayag2.modernclock" = {
           source = "${pkgs.kde-modern-clock}/share/plasma/plasmoids/com.github.prayag2.modernclock";
-          force = true;
-        };
-      })
-      // (lib.optionalAttrs cfg.overview.enable {
-        "plasma/plasmoids/com.himdek.kde.plasma.overview" = {
-          source = "${pkgs.kde-overview-widget}/share/plasma/plasmoids/com.himdek.kde.plasma.overview";
           force = true;
         };
       })
