@@ -19,6 +19,11 @@
 
   audioLook = import ./audio-visualizer-look.nix;
 
+  summarySize = {
+    width = 240;
+    height = 144;
+  };
+
   desktopWidgets =
     (lib.optional cfg.modernClock.enable {
       name = "com.github.prayag2.modernclock";
@@ -50,10 +55,10 @@
         };
         position = {
           horizontal = 16;
-          vertical = 64;
+          vertical = 16;
         };
         size = {
-          width = 480;
+          width = 496;
           height = 448;
         };
       }
@@ -63,6 +68,7 @@
           sections = "cpu";
           showCpuCores = "false";
           cpuTitle = "CPU Total";
+          showYLabels = "false";
           glowLine = "true";
           gpuBloom = "true";
           targetFps = "24";
@@ -70,18 +76,16 @@
         };
         position = {
           horizontal = 16;
-          vertical = 528;
+          vertical = 480;
         };
-        size = {
-          width = 240;
-          height = 192;
-        };
+        size = summarySize;
       }
       {
         name = "org.muddyblack.glassySystemMonitor";
         config.General = {
           sections = "memory";
           memoryTitle = "Memory";
+          showYLabels = "false";
           glowLine = "true";
           gpuBloom = "true";
           targetFps = "24";
@@ -89,12 +93,9 @@
         };
         position = {
           horizontal = 272;
-          vertical = 528;
+          vertical = 480;
         };
-        size = {
-          width = 240;
-          height = 192;
-        };
+        size = summarySize;
       }
       {
         name = "org.muddyblack.glassySystemMonitor";
@@ -109,10 +110,10 @@
         };
         position = {
           horizontal = 16;
-          vertical = 736;
+          vertical = 640;
         };
         size = {
-          width = 480;
+          width = 496;
           height = 192;
         };
       }
@@ -382,6 +383,16 @@ in {
     };
 
     desktop.widgets = desktopWidgets;
+    startup.desktopScript.set_desktop_widgets.preCommands = lib.mkIf cfg.glassySystemMonitor.enable ''
+      qdbus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
+        for (const desktop of desktops()) {
+          for (const widget of desktop.widgets()) {
+            if (widget.type === "org.muddyblack.glassySystemMonitor") widget.remove();
+          }
+        }
+      '
+      sleep 2
+    '';
 
     # Hyprland-style: 3 always-present virtual desktops (Meta+1..3).
     kwin.virtualDesktops = {

@@ -17,7 +17,17 @@
   config,
   username,
   ...
-}: {
+}: let
+  tools = {
+    "com.github.huluti.Curtail" = "Curtail";
+    "io.github.CyberTimon.RapidRAW" = "RapidRAW";
+    "io.github.peazip.PeaZip" = "PeaZip";
+    "org.soundconverter.SoundConverter" = "SoundConverter";
+    "org.upscayl.Upscayl" = "Upscayl";
+  };
+  enabledTools = lib.optionalAttrs config.features.flatpak.offlineTools tools;
+in {
+  options.features.flatpak.offlineTools = lib.mkEnableOption "offline media and archive tools";
   options.features.flatpak.enable =
     lib.mkEnableOption "Flatpak app sandboxing (declarative via nix-flatpak)";
 
@@ -29,12 +39,20 @@
       # list on activation; uninstallUnmanaged stays false so apps you install
       # by hand (e.g. to try something out) are left alone.
       uninstallUnmanaged = false;
-      packages = [
-        "com.github.tchx84.Flatseal" # per-app permission editor
-        "com.discordapp.Discord" # chat client (replaces the native pkg)
-        "io.gitlab.metadatacleaner.metadatacleaner" # metadata removal (untrusted-file parser; avoids mat2 build)
-      ];
-      overrides."io.gitlab.metadatacleaner.metadatacleaner".Context.shared = ["!network"];
+      packages =
+        [
+          "com.github.tchx84.Flatseal" # per-app permission editor
+          "com.discordapp.Discord" # chat client (replaces the native pkg)
+          "io.gitlab.metadatacleaner.metadatacleaner" # metadata removal (untrusted-file parser; avoids mat2 build)
+        ]
+        ++ builtins.attrNames enabledTools;
+      overrides = lib.mapAttrs (_: folder: {
+        Context = {
+          shared = ["!network" "!ipc"];
+          sockets = ["!x11" "!fallback-x11" "!pulseaudio" "wayland"];
+          filesystems = ["!host:reset" "!host"] ++ lib.optional (folder != null) "xdg-documents/Offline/${folder}:create";
+        };
+      }) (enabledTools // {"io.gitlab.metadatacleaner.metadatacleaner" = null;});
       # nix-flatpak defaults the Flathub remote already; listed explicitly so
       # the source of these appIDs is obvious.
       remotes = [

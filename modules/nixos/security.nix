@@ -5,6 +5,43 @@
   # binaries — they'd be non-functional clutter that misrepresents the actual
   # confinement. Real desktop-app isolation is done via Flatpak/bubblewrap.
   security.apparmor.enable = true;
+  security.apparmor.policies =
+    (pkgs.offlinePolicies {
+      apps = with pkgs; [
+        btop
+        dysk
+        procs
+        fastfetch
+        unzip
+        zip
+        unrar
+        rar
+        p7zip
+        kdePackages.ark
+        dust
+        ncdu
+        ssh-to-age
+        trash-cli
+        timg
+        grex
+        ouch
+        ffmpeg-full
+        imagemagick
+      ];
+      configTools = with pkgs; [
+        sd
+        ripgrep-all
+        delta
+        jq
+        jaq
+        yq-go
+        tokei
+        typstyle
+        alejandra
+        deadnix
+      ];
+    })
+    // {zen-protected = pkgs.zenPolicy;};
   security.rtkit.enable = true;
 
   boot.kernel.sysctl = {

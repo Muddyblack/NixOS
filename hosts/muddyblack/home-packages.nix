@@ -58,10 +58,9 @@
     # devenv
 
     # File management
-    czkawka
+    (isolatedApp "czkawka" czkawka)
     bleachbit
-    peazip
-    exiftool
+    (isolatedApp "exiftool" exiftool)
 
     # Communication
     google-chrome
@@ -142,11 +141,9 @@
     # Media & conversion
     ffmpeg-full
     imagemagick
-    upscayl
-    curtail
     # davinci-resolve #sunsetted
     # drwrap
-    mediainfo
+    (isolatedApp "mediainfo" mediainfo)
 
     # Editors & IDEs
     google-antigravity
@@ -159,15 +156,11 @@
     # Recording & streaming
     obs-studio
     audacity
-    soundconverter
 
     # Gaming & Simulation
     ckan
     scrcpy
     android-tools
-
-    # Photography & RAW
-    rapidraw
 
     # Design & creative
     blender

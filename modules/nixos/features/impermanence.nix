@@ -85,6 +85,7 @@
           "Desktop"
           "Downloads"
           "Documents"
+          "Music"
           "Pictures"
           "Videos"
           ".config"

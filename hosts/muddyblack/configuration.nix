@@ -41,10 +41,34 @@
 
   features.ai.enable = true;
   features.ai.openWebui.enable = false;
+  features.flatpak.offlineTools = true;
   features.gaming.enable = true;
   features.virt.enable = true;
   features.homepage.enable = true;
   features.sops.enable = true;
+
+  security.apparmor.policies = pkgs.offlinePolicies {
+    apps = with pkgs; [
+      hashcat
+      kdePackages.kdenlive
+      glow
+      tailspin
+      gource
+      bleachbit
+      mpv
+      mpv-unwrapped
+      ttyper
+      dos2unix
+      clock-rs
+      termdown
+      keepassxc
+      veracrypt
+      audacity
+      blender
+      inkscape
+      eyedropper
+    ];
+  };
 
   programs.wireshark = {
     enable = true;
