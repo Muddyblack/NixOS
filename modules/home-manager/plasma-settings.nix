@@ -130,6 +130,80 @@
       };
     });
 
+  # Plasma's AppletsLayout treats addWidget() coordinates as hints: widgets
+  # spawning at their implicit size collide and get shoved, and on dock/undock
+  # the transient panel shuffle shrinks the layout area so it relocates (and
+  # shrinks) whatever sits outside, then SAVES that as ItemGeometries-<WxH>.
+  # Only geometry loaded from config at plasmashell start is honoured exactly,
+  # and the scripting `widget.geometry` setter is a no-op on Plasma 6.
+  # So: write the Nix geometry straight into the screen-0 containment's
+  # ItemGeometries key and restart plasmashell — but only when it drifted.
+  pinWidgetsJs = pkgs.writeText "plasma-pin-widgets.js" ''
+    const want = ${builtins.toJSON (map (w: {
+        inherit (w) name;
+        geom = [w.position.horizontal w.position.vertical w.size.width w.size.height 0];
+      })
+      desktopWidgets)};
+    const wanted = {};
+    want.forEach(w => { wanted[w.name] = true; });
+    const parse = s => {
+      const out = {};
+      s.split(";").filter(e => e.indexOf(":") > 0).forEach(e => {
+        const i = e.indexOf(":");
+        out[e.slice(0, i)] = e.slice(i + 1);
+      });
+      return out;
+    };
+    let result = "ok";
+    for (const d of desktops().filter(d => d.screen === 0)) {
+      // plasma-manager adds in list order, so ascending ids == Nix order.
+      const mine = d.widgets().filter(w => wanted[w.type]).sort((a, b) => a.id - b.id);
+      if (mine.length !== want.length || mine.some((w, i) => w.type !== want[i].name)) {
+        result = "mismatch"; // layout not ours (yet) — leave it alone
+        continue;
+      }
+      const g = screenGeometry(d.screen);
+      const key = "ItemGeometries-" + Math.round(g.width) + "x" + Math.round(g.height);
+      d.currentConfigGroup = [];
+      const have = parse(d.readConfig(key, ""));
+      const next = parse(d.readConfig(key, "")); // keeps hand-placed extras
+      let drift = false;
+      mine.forEach((w, i) => {
+        const k = "Applet-" + w.id;
+        const cur = (have[k] || "").split(",").map(Number);
+        if (want[i].geom.some((v, j) => Math.round(cur[j]) !== v)) drift = true;
+        next[k] = want[i].geom.join(",");
+      });
+      if (drift) {
+        const s = Object.keys(next).map(k => k + ":" + next[k] + ";").join("");
+        d.writeConfig(key, s);
+        d.writeConfig("ItemGeometriesHorizontal", s);
+        result = "drift";
+      }
+    }
+    print(result);
+  '';
+
+  qdbus = "${pkgs.kdePackages.qttools}/bin/qdbus";
+
+  # Writes the pinned geometry into plasmashell's in-memory config; prints
+  # ok / drift / mismatch. Does NOT restart (callers decide).
+  pinWidgetsWrite = pkgs.writeShellScript "plasma-pin-widgets-write" ''
+    ${qdbus} org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
+      "$(cat ${pinWidgetsJs})" 2>/dev/null || echo unavailable
+  '';
+
+  pinWidgets = pkgs.writeShellScript "plasma-pin-widgets" ''
+    out=$(${pinWidgetsWrite})
+    case "$out" in
+      *drift*)
+        echo "desktop widgets drifted; restoring Nix geometry"
+        sleep 1 # let KConfig's sync timer flush
+        ${pkgs.systemd}/bin/systemctl --user restart plasma-plasmashell.service ;;
+      *) echo "pin: $out" ;;
+    esac
+  '';
+
   makeTopPanel = screen: {
     inherit screen;
     location = "top";
@@ -382,7 +456,16 @@ in {
       wallpaper = wallpaper;
     };
 
-    desktop.widgets = desktopWidgets;
+    # Primary screen only: N screens = N× the glassy repaint cost, and the
+    # externals come and go anyway.
+    desktop.widgets = map (w: w // {screen = 0;}) desktopWidgets;
+    # addWidget() positions drift on spawn (see pinWidgetsJs) — pin them, and
+    # let plasma-manager restart plasmashell once all scripts have run.
+    startup.desktopScript.set_desktop_widgets.postCommands = ''
+      sleep 2
+      ${pinWidgetsWrite}
+    '';
+    startup.desktopScript.set_desktop_widgets.restartServices = ["plasma-plasmashell"];
     startup.desktopScript.set_desktop_widgets.preCommands = lib.mkIf cfg.glassySystemMonitor.enable ''
       qdbus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript '
         for (const desktop of desktops()) {
@@ -801,6 +884,39 @@ in {
       }
     );
   '';
+
+  # Dock/undock (DRM hotplug) re-shuffles panels and Plasma saves the shoved
+  # widget layout. After hotplugs settle, re-pin; restarts plasmashell only if
+  # something actually moved. Also checks once at session start.
+  systemd.user.services.plasma-widget-pin = {
+    Unit = {
+      Description = "Keep Plasma desktop widgets at their Nix-declared geometry";
+      After = ["plasma-plasmashell.service"];
+      PartOf = ["plasma-workspace.target"];
+      X-Restart-Triggers = ["${pinWidgetsJs}"];
+    };
+    Service = {
+      ExecStart = toString (pkgs.writeShellScript "plasma-widget-pin-watch" ''
+        sleep 15
+        ${pinWidgets}
+        pending=0
+        ${pkgs.systemd}/bin/udevadm monitor --udev --subsystem-match=drm | while :; do
+          if IFS= read -r -t 6 line; then
+            case "$line" in *change*|*add*|*remove*) pending=1 ;; esac
+          elif [ $? -le 128 ]; then
+            exit 1 # udevadm died; let systemd restart us
+          elif [ "$pending" = 1 ]; then
+            pending=0
+            sleep 4 # panels re-home after outputs settle
+            ${pinWidgets}
+          fi
+        done
+      '');
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+    Install.WantedBy = ["plasma-workspace.target"];
+  };
 
   # Heavy: full containment rebuild. Run MANUALLY after deploy.sh when widget
   # positions drift. Backs up appletsrc, restarts plasmashell, re-applies layout.
