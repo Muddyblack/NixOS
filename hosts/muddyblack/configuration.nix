@@ -14,6 +14,7 @@
     ../../modules/nixos/features/firefly-iii.nix
     # ../../modules/nixos/features/paperless.nix
     ../../modules/nixos/features/portmaster-captive-portal.nix
+    ../../modules/nixos/features/portmaster-nix-store.nix
     ../../modules/nixos/features/tailscale.nix
     ../../modules/nixos/features/keyring.nix
     ../../modules/nixos/features/localsend.nix
