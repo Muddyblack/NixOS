@@ -155,7 +155,6 @@
       ./git.nix
       # ./gimp.nix #sunsetted
       ./obsidian.nix
-      ./espanso.nix
       ./steam.nix
       ./weather-patch.nix
     ]

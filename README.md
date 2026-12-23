@@ -553,7 +553,7 @@ ai-webui-stop                # Stop the WebUI
 
 ## Secrets
 
-Personal secrets (e.g. the `:mail` espanso snippet) are stored encrypted in `secrets/secrets.yaml` via [sops-nix](https://github.com/Mic92/sops-nix). SOPS is **opt-in** — set `features.sops.enable = false` if you don't need it; forks build fine without it.
+Personal secrets (e.g. weather coordinates, Firefly III app key) are stored encrypted in `secrets/secrets.yaml` via [sops-nix](https://github.com/Mic92/sops-nix). SOPS is **opt-in** — set `features.sops.enable = false` if you don't need it; forks build fine without it.
 
 <details>
 <summary>First-time setup on a new machine</summary>

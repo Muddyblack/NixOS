@@ -37,11 +37,6 @@ in {
 
       secrets =
         {
-          espanso-email = {
-            owner = username;
-            mode = "0400";
-          };
-
           # Weather widget location (kept out of git plaintext)
           weather-latitude = {
             owner = username;
