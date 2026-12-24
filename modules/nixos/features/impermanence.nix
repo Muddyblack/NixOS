@@ -34,7 +34,6 @@
         "/var/lib/open-webui"
         "/var/lib/firefly-iii"
         "/var/lib/portmaster"
-        "/var/lib/docker"
         "/var/lib/containers"
         # Node identity + auth state. Without this the machine drops out of the
         # tailnet and needs a fresh `tailscale up` login after every boot.
@@ -96,7 +95,6 @@
           ".gnupg"
           ".cache"
           ".vscode"
-          ".docker"
           ".pki"
           ".steam"
           ".vmware"

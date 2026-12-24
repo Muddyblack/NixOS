@@ -356,9 +356,9 @@ in {
               href = "https://regex101.com";
               description = "Regex tester";
             })
-            (mkBookmark "Docker Docs" {
-              abbr = "DD";
-              href = "https://docs.docker.com";
+            (mkBookmark "Podman Docs" {
+              abbr = "PD";
+              href = "https://docs.podman.io";
               description = "Containers reference";
             })
             (mkBookmark "Kubernetes Docs" {

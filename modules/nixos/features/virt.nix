@@ -22,12 +22,12 @@
     done
   '';
 in {
-  options.features.virt.enable = lib.mkEnableOption "virtualization (VMware/KVM/Docker/Podman)";
+  options.features.virt.enable = lib.mkEnableOption "virtualization (VMware/KVM/Podman)";
 
   config = lib.mkIf config.features.virt.enable {
     # Nothing here starts at boot. libvirtd is socket-activated (virt-manager,
     # virsh) and exits after 120 s idle; libvirt-guests follows it so running
-    # VMs still get suspended on shutdown. Docker starts via docker.socket.
+    # VMs still get suspended on shutdown.
     # Podman is daemonless.
     systemd.services =
       lib.genAttrs vmwareUnits (_: {wantedBy = lib.mkForce [];})
@@ -35,7 +35,6 @@ in {
         libvirtd.wantedBy = lib.mkForce [];
         libvirt-guests.wantedBy = lib.mkForce ["libvirtd.service"];
       };
-    virtualisation.docker.enableOnBoot = false;
 
     systemd.targets.vmware = {
       description = "VMware host services";
@@ -71,18 +70,17 @@ in {
     virtualisation.libvirtd.enable = true;
     programs.virt-manager.enable = true;
 
-    # Docker daemon: primary runtime for kind / containerlab / compose stacks
-    # that expect the Docker socket. Images live in /var/lib/docker.
-    virtualisation.docker.enable = true;
-
-    # Rootless Podman alongside Docker. dockerCompat MUST stay off here — the
-    # `docker` shim it installs would collide with the real Docker binary.
-    # `docker` => Docker daemon, `podman` => rootless (per-user) store.
-    # Default rootless network backend is pasta (passt); no manual slirp4netns.
+    # Rootless only: nobody belongs in the `podman` group, its system socket is
+    # root-equivalent. DOCKER_HOST points Docker clients at the per-user socket.
     virtualisation.podman = {
       enable = true;
-      dockerCompat = false;
+      dockerCompat = true;
       defaultNetwork.settings.dns_enabled = true;
     };
+    environment.extraInit = ''
+      if [ -z "$DOCKER_HOST" ] && [ -n "$XDG_RUNTIME_DIR" ]; then
+        export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/podman/podman.sock"
+      fi
+    '';
   };
 }
