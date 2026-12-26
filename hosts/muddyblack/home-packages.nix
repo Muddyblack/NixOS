@@ -146,6 +146,7 @@
     (isolatedApp "mediainfo" mediainfo)
 
     # Editors & IDEs
+    chatgpt
     google-antigravity
     google-antigravity-ide
     zed-editor

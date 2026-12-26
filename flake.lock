@@ -341,11 +341,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797976954,
-        "narHash": "sha256-0J3YvmSIVmCpAvz2aE2D3hwyAq7JtFhIyoKs/mRZOd4=",
+        "lastModified": 1798109997,
+        "narHash": "sha256-FmhPTPNjid5yA1v62NxIg7xHSNjflXO4X/XFgSWi/GQ=",
         "owner": "Muddyblack",
         "repo": "nixdatifier",
-        "rev": "2aa42f9f4613749f636aa046bb47c74039eeb5d2",
+        "rev": "f6ad658aaa60d492d3e2df24f6b43edb172984f6",
         "type": "github"
       },
       "original": {
@@ -372,11 +372,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "lastModified": 1798133650,
+        "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -504,11 +504,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797602895,
-        "narHash": "sha256-nHW6qccDw3O0bSp3TZpj3daaTn12IiCz4XeoKlj1sN0=",
+        "lastModified": 1798221417,
+        "narHash": "sha256-ZCq3Q0JYGkEwVG5cgYu6yuRM3HQjgoQ6G8fMiN6mVvs=",
         "owner": "Muddyblack",
         "repo": "kde-tagesschau-rss-widget",
-        "rev": "2cbd2535ae7f13a4d1eb1803e07a8773474d7034",
+        "rev": "43dc1f20d27c39852c66a1bd52655f8dc9e3e677",
         "type": "github"
       },
       "original": {
@@ -544,11 +544,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797760463,
-        "narHash": "sha256-dDX4mRKsYwIldMPyoUOK7l69Sb0LM5uOwpER1YdPZ8A=",
+        "lastModified": 1798110574,
+        "narHash": "sha256-R7wxfPpEVYhSjWjx75X/SZRQ/PT4WSd3/eDmKQtR3jo=",
         "owner": "youwen5",
         "repo": "zen-browser-flake",
-        "rev": "6a7cc4f49d4c1be7d7ea3d6d0040a625d588fbb8",
+        "rev": "19962316b34b89461886609ae3bafcfaa2d896c7",
         "type": "github"
       },
       "original": {
