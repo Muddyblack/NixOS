@@ -8,15 +8,9 @@
     "....." = "cd ../../../..";
     cls = "clear";
     copy = "cp";
-    grep = "rg";
-    find = "fd";
-    ping = "gping";
-    curl = "xh";
     lg = "lazygit";
     dysk = "dysk -a -f 'mp==/ | disk=SSD | disk=HDD | disk=remov | mp=/run/media'";
     top = "btop";
-    du = "dust";
-    ps = "procs --tree";
     h = "history 1 -1";
     # atuin owns history search now (Ctrl+R interactive, `hs <term>` one-shot)
     hs = "atuin search";
@@ -50,7 +44,6 @@
     gd = "git diff";
     gl = "git log --oneline --graph --decorate";
 
-    dig = "doggo";
     jq = "jaq";
     z = "__zoxide_z";
   };

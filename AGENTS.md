@@ -216,13 +216,7 @@ These are active shell aliases/overrides. Always use the right-hand side when su
 |---|---|---|
 | `ls` / `ls -l` | `eza` / `ll` | Icons, git status, group-dirs-first |
 | `cat <file>.log` | `tspin` (auto via `cat`) | auto-triggered for `.log` files and `/var/log/*` |
-| `find` | `fd` | Aliased: `find` → `fd` |
-| `grep` / `rg` | `rg` | Aliased: `grep` → `rg` |
-| `du` | `dust` | Aliased: `du` → `dust` |
-| `ps` | `procs` | Aliased: `ps --tree` |
 | `top` / `htop` | `btop` | Aliased: `top` → `btop` |
-| `ping` | `gping` | Aliased: `ping` → `gping` (graphical) |
-| `curl` | `xh` | Aliased: `curl` → `xh` |
 | `cat` (logs) | `tspin` | Shell function: auto for `.log`/`/var/log/*` |
 | `git diff` | `difftastic` | Via git integration (`programs.difftastic`) |
 | `git log` | `gl` | Alias: `git log --oneline --graph --decorate` |
@@ -239,7 +233,6 @@ These are active shell aliases/overrides. Always use the right-hand side when su
 | `nh clean all` | `clean` / `gcnix` | Garbage collection wrapper |
 | `history \| grep` | `hs "term"` / `Ctrl+R` | Alias: `atuin search`; Ctrl+R is atuin's TUI. Up/Down stay on zsh-history-substring-search |
 | `tar`/`unzip`/`7z` | `ouch` | Backs `extract` / `pack`; RAR still goes through `unrar` |
-| `dig` | `doggo` | Aliased: `dig` → `doggo` |
 | `tmux` | `zellij` | No tmux installed |
 | `mkdir foo && cd foo` | `mkcd foo` | Shell function |
 | `sops` | `secrets` | SOPS wrapper with configured keys |
