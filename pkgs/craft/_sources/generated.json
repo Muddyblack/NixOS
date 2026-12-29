@@ -98,11 +98,11 @@
     "pinned": false,
     "src": {
       "name": null,
-      "sha256": "sha256-tP4llN8UgaPCQ0js+qsmEehZT3Vzc7cJdfWAJjWieFk=",
+      "sha256": "sha256-P6L9K9YbntdwOyp/q/f+N009vyMYOI/PMGBdB2OSA4w=",
       "type": "url",
-      "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.tar.gz"
+      "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-linux-x86_64.tar.gz"
     },
-    "version": "0.24.6"
+    "version": "0.25.0"
   },
   "soundcraft": {
     "cargoLock": null,
