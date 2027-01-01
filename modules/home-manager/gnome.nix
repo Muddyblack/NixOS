@@ -5,15 +5,10 @@
 }: let
   wallpaper = "file://${config.home.homeDirectory}/.local/share/wallpapers/desktop.png";
 in {
-  home.packages = [pkgs.gnomeExtensions.blur-my-shell pkgs.gnomeExtensions.clipboard-indicator pkgs.gnomeExtensions.vicinae];
+  home.packages = [pkgs.gnomeExtensions.blur-my-shell pkgs.gnomeExtensions.vicinae];
 
   dconf.settings = {
-    "org/gnome/shell".enabled-extensions = ["blur-my-shell@aunetx" "clipboard-indicator@tudmotu.com" "vicinae@dagimg-dot"];
-
-    "org/gnome/shell/extensions/clipboard-indicator" = {
-      toggle-menu = ["<Super><Ctrl>v"];
-      history-size = 100;
-    };
+    "org/gnome/shell".enabled-extensions = ["blur-my-shell@aunetx" "vicinae@dagimg-dot"];
 
     "org/gnome/shell/extensions/blur-my-shell/panel" = {
       blur = true;

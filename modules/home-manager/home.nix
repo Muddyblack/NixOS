@@ -136,7 +136,7 @@
       ./home-cleanup.nix
       ./software-library.nix
       ./capture.nix
-      ./clipboard.nix
+      ./vicinae.nix
       ./dictation.nix
       ./sleep-inhibit.nix
       ./widgets.nix
