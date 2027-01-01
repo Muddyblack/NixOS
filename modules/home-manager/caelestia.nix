@@ -54,7 +54,7 @@
       };
       session = {
         commands = {
-          logout = ["hyprctl" "dispatch" "exit"];
+          logout = ["hyprctl" "dispatch" "hl.dsp.exit()"];
           # The menu's hibernate-labeled button. Which command it actually
           # runs is controlled by features.hibernate.sessionButtonAction
           # (modules/nixos/features/hibernate.nix) — "sleep" by default.

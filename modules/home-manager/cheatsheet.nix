@@ -7,15 +7,14 @@
         jq -r '
           .[]
           | select(.submap == "" or .submap == "default")
-          | select(.key != "")
+          | select(.key != "" and .has_description)
           | [
               ([if ((.modmask / 64 | floor) % 2) == 1 then "Super" else empty end,
                 if ((.modmask / 4 | floor) % 2) == 1 then "Ctrl" else empty end,
                 if ((.modmask / 8 | floor) % 2) == 1 then "Alt" else empty end,
                 if ((.modmask / 1 | floor) % 2) == 1 then "Shift" else empty end,
                 .key] | join(" + ")),
-              .dispatcher,
-              .arg
+              .description
             ]
           | join("  ·  ")
         ' | sort -u | fuzzel --dmenu --prompt 'shortcuts> ' --width 110 --lines 18 >/dev/null

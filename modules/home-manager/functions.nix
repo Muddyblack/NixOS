@@ -398,7 +398,7 @@
           if [[ "''${XDG_CURRENT_DESKTOP:-}" == *KDE* ]]; then
             busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logout
           elif [[ -n "''${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
-            hyprctl dispatch exit
+            hyprctl dispatch 'hl.dsp.exit()'
           elif [[ "''${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]]; then
             gnome-session-quit --logout --no-prompt
           elif [[ "''${XDG_CURRENT_DESKTOP:-}" == *COSMIC* ]]; then
