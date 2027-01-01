@@ -5,13 +5,13 @@
 }: let
   wallpaper = "file://${config.home.homeDirectory}/.local/share/wallpapers/desktop.png";
 in {
-  home.packages = [pkgs.gnomeExtensions.blur-my-shell pkgs.gnomeExtensions.clipboard-indicator];
+  home.packages = [pkgs.gnomeExtensions.blur-my-shell pkgs.gnomeExtensions.clipboard-indicator pkgs.gnomeExtensions.vicinae];
 
   dconf.settings = {
-    "org/gnome/shell".enabled-extensions = ["blur-my-shell@aunetx" "clipboard-indicator@tudmotu.com"];
+    "org/gnome/shell".enabled-extensions = ["blur-my-shell@aunetx" "clipboard-indicator@tudmotu.com" "vicinae@dagimg-dot"];
 
     "org/gnome/shell/extensions/clipboard-indicator" = {
-      toggle-menu = ["<Super><Shift>v"];
+      toggle-menu = ["<Super><Ctrl>v"];
       history-size = 100;
     };
 
@@ -54,6 +54,8 @@ in {
 
     "org/gnome/desktop/wm/keybindings" = {
       close = ["<Super>q"];
+      switch-input-source = ["<Super><Alt>space"];
+      switch-input-source-backward = [];
       minimize = [];
       toggle-on-all-workspaces = ["<Super><Alt>p"];
       toggle-fullscreen = ["<Super>f"];
@@ -117,6 +119,8 @@ in {
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/capture-ocr/"
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/capture-qr/"
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/desktop-shortcuts/"
+        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/vicinae/"
+        "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/clipboard-history/"
       ];
     };
 
@@ -172,6 +176,18 @@ in {
       name = "Keyboard Shortcuts";
       command = "desktop-shortcuts";
       binding = "<Super>h";
+    };
+
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/vicinae" = {
+      name = "Vicinae";
+      command = "vicinae toggle";
+      binding = "<Super>space";
+    };
+
+    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/clipboard-history" = {
+      name = "Clipboard History";
+      command = "vicinae deeplink vicinae://launch/clipboard/history";
+      binding = "<Super><Shift>v";
     };
 
     "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1" = {

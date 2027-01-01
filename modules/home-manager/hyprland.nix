@@ -30,7 +30,7 @@
     }: {_args = [keys (lua action) (flags // {inherit description;})];});
 
   terminal = "ghostty";
-  menu = "caelestia shell drawers toggle launcher";
+  menu = "vicinae toggle";
   # Snip into satty editor: annotate/crop, Ctrl+C copies, Ctrl+S saves, Esc discards
   screenshotEdit = pkgs.writeShellScript "screenshot-edit" ''
     mkdir -p "$HOME/Pictures/Screenshots"
@@ -329,7 +329,8 @@ in {
             "SUPER + SHIFT + E" = exec "loginctl terminate-session $XDG_SESSION_ID";
             "SUPER + E" = exec "dolphin";
             "SUPER + V" = dsp "window.float()";
-            "SUPER + SHIFT + V" = exec "copyq toggle";
+            "SUPER + SHIFT + V" = exec "vicinae deeplink vicinae://launch/clipboard/history";
+            # "SUPER + CTRL + V" = exec "copyq toggle";
             "SUPER + Space" = exec menu;
             "SUPER + A" = exec (lib.getExe pkgs.software-library);
             "SUPER + P" = dsp "window.pseudo()";
@@ -482,7 +483,7 @@ in {
         match.namespace = namespace;
         blur = true;
         ignore_alpha = 0.5;
-      }) ["caelestia" "notifications" "dashboard" "launcher" "nwg-dock" "quickshell" "sidebar" "fuzzel"];
+      }) ["caelestia" "notifications" "dashboard" "launcher" "nwg-dock" "quickshell" "sidebar" "fuzzel" "vicinae"];
     };
   };
 

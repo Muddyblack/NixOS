@@ -357,6 +357,7 @@ gcnix         # garbage collect (keeps last 5 generations)
 
 | Shortcut | Action |
 |:--|:--|
+| `Super` (tap) / `Super + Space` | Vicinae launcher |
 | `Super + Return` | Terminal (Ghostty) |
 | `Super + E` | File manager (Dolphin) |
 | `Super + Q` | Close window |
@@ -367,7 +368,7 @@ gcnix         # garbage collect (keeps last 5 generations)
 | `Super + Shift + Q` | Copy a QR code from a screen region |
 | `Super + Ctrl + C` | Capture menu |
 | `Super + Ctrl + .` | Transcode media |
-| `Super + Shift + V` | Clipboard history |
+| `Super + Shift + V` | Clipboard history (Vicinae) |
 | `F9` / `Super + Ctrl + X` | Hold to dictate / toggle dictation |
 | `Super + Alt + P` | Pin floating window across workspaces |
 | `Super + H` | Search current shortcuts |
@@ -386,8 +387,7 @@ Caelestia's Utilities panel shows the **Keep awake** card.
 
 | Shortcut | Action |
 |:--|:--|
-| `Meta` (tap) | KRunner |
-| `Meta + Space` | KRunner |
+| `Meta` (tap) / `Meta + Space` | Vicinae launcher |
 | `Meta + 1–5` | Switch to desktop 1–5 |
 | `Meta + Shift + 1–5` | Move window to desktop 1–5 **and follow** |
 | `Meta + Q` / `Alt + F4` | Close window |
@@ -405,7 +405,7 @@ Caelestia's Utilities panel shows the **Keep awake** card.
 | `Ctrl + Alt + A` | Terminal (Konsole) |
 | `Ctrl + Shift + Esc` | System monitor |
 | `Print` / `Meta + Shift + S` | Screenshot (full / region) |
-| `Meta + Shift + V` | Clipboard history |
+| `Meta + Shift + V` | Clipboard history (Vicinae) |
 | `Meta + Ctrl + X` | Toggle dictation |
 | `Meta + Ctrl + C` | Capture menu |
 | `Meta + Shift + R` | Start or stop screen recording |
@@ -414,7 +414,7 @@ Caelestia's Utilities panel shows the **Keep awake** card.
 | `Meta + Alt + P` | Keep active window on all desktops |
 | `Meta + H` | Open keyboard shortcut settings |
 
-> **Note:** Some shortcuts are powered by KWin scripts (`move-follow`, `toggle-bottom-panel`), and the `Meta`-tap is a real modifier-only global shortcut — a bare `Meta` key added to KRunner's launch binding. Plasma 6.1+ handles lone modifiers via kglobalaccel, **not** the old `kwinrc [ModifierOnlyShortcuts]` block (that is silently ignored now). After editing these in [`plasma-settings.nix`](modules/home-manager/plasma-settings.nix), **log out and back in** for the keyboard bindings to take effect.
+> **Note:** Some shortcuts are powered by KWin scripts (`move-follow`, `toggle-bottom-panel`), and the `Meta`-tap is a real modifier-only global shortcut — a bare `Meta` key added to Vicinae's launch binding. Plasma 6.1+ handles lone modifiers via kglobalaccel, **not** the old `kwinrc [ModifierOnlyShortcuts]` block (that is silently ignored now). After editing these in [`plasma-settings.nix`](modules/home-manager/plasma-settings.nix), **log out and back in** for the keyboard bindings to take effect.
 
 The visible battery icon in the system tray has Plasma's **Manually block sleep and screen locking** switch.
 
@@ -425,6 +425,7 @@ The visible battery icon in the system tray has Plasma's **Manually block sleep 
 
 | Shortcut | Action |
 |:--|:--|
+| `Super` (tap) / `Super + Space` | Vicinae launcher |
 | `Super + Return` / `Ctrl + Alt + T` | Terminal (Ghostty) |
 | `Super + E` | File manager (Dolphin) |
 | `Super + Q` | Close window |
@@ -439,7 +440,7 @@ The visible battery icon in the system tray has Plasma's **Manually block sleep 
 | `Super + L` | Lock session |
 | `Ctrl + Alt + Delete` | Log out |
 | `Print` / `Super + Shift + S` | Screenshot |
-| `Super + Shift + V` | Clipboard history |
+| `Super + Shift + V` | Clipboard history (Vicinae) |
 | `Super + Ctrl + X` | Toggle dictation |
 | `Super + Ctrl + C` | Capture menu |
 | `Super + Shift + R` | Start or stop screen recording |
@@ -457,6 +458,7 @@ Configured declaratively via [`cosmic-manager`](https://github.com/HeitorAugusto
 
 | Shortcut | Action |
 |:--|:--|
+| `Super + Space` | Vicinae launcher |
 | `Super + Return` / `Ctrl + Alt + T` | Terminal (Ghostty) |
 | `Super + E` | File manager (Dolphin) |
 | `Super + Q` | Close window |
@@ -466,7 +468,8 @@ Configured declaratively via [`cosmic-manager`](https://github.com/HeitorAugusto
 | `Super + L` | Lock session |
 | `Print` | Screenshot (native GNOME screenshot UI) |
 | `Super + Shift + S` | Screenshot |
-| `Super + Shift + V` | Clipboard history |
+| `Super + Shift + V` | Clipboard history (Vicinae) |
+| `Super + Ctrl + V` | Clipboard history (Clipboard Indicator) |
 | `Super + Ctrl + X` | Toggle dictation |
 | `Super + Ctrl + C` | Capture menu |
 | `Super + Shift + R` | Start or stop screen recording |
