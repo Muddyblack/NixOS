@@ -330,7 +330,6 @@ in {
             "SUPER + E" = exec "dolphin";
             "SUPER + V" = dsp "window.float()";
             "SUPER + SHIFT + V" = exec "vicinae deeplink vicinae://launch/clipboard/history";
-            # "SUPER + CTRL + V" = exec "copyq toggle";
             "SUPER + Space" = exec menu;
             "SUPER + A" = exec (lib.getExe pkgs.software-library);
             "SUPER + P" = dsp "window.pseudo()";

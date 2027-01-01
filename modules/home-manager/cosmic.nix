@@ -258,10 +258,6 @@ in {
           key = "Super+Shift+V";
           action = spawn "vicinae deeplink vicinae://launch/clipboard/history";
         }
-        # {
-        #   key = "Super+Ctrl+V";
-        #   action = spawn "${pkgs.copyq}/bin/copyq toggle";
-        # }
         {
           key = "Super+Space";
           action = spawn "vicinae toggle";

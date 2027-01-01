@@ -572,7 +572,6 @@ in {
       "services/vicinae-toggle.desktop"._launch = ["Meta+Space" "Search" "Meta"];
       "services/software-library.desktop"._launch = "Meta+A";
       "services/clipboard-history.desktop"._launch = "Meta+Shift+V";
-      # "services/clipboard-history-copyq.desktop"._launch = "Meta+Ctrl+V";
       "services/dictation-toggle.desktop"._launch = "Meta+Ctrl+X";
       "services/sleep-inhibit.desktop"._launch = "Meta+Ctrl+Z";
       "services/capture-menu.desktop"._launch = "Meta+Ctrl+C";

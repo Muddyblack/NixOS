@@ -4,7 +4,6 @@
   pkgs,
   ...
 }: let
-  # copyq = "${pkgs.copyq}/bin/copyq";
   # The clipboard daemon gets no network and can only write its own state.
   # Not a hard sandbox: it still reaches the session bus.
   isolated = {
@@ -34,8 +33,6 @@
       --setenv=XDG_ACTIVATION_TOKEN -- "$@"
   '';
 in {
-  # home.packages = [pkgs.copyq];
-
   # The sandbox can only bind directories that already exist.
   home.activation.clipboardStateDirs = lib.hm.dag.entryAfter ["writeBoundary"] ''
     run ${pkgs.coreutils}/bin/install -d -m 700 \
@@ -91,27 +88,6 @@ in {
       ReadWritePaths = ["%t" "/tmp" "-%h/.local/share/vicinae" "-%h/.local/state/vicinae" "-%h/.cache/vicinae"];
     };
 
-  # systemd.user.services.copyq = {
-  #   Unit = {
-  #     Description = "CopyQ clipboard manager";
-  #     After = ["graphical-session.target"];
-  #     PartOf = ["graphical-session.target"];
-  #   };
-  #   Service =
-  #     isolated
-  #     // {
-  #       ExecCondition = "${pkgs.runtimeShell} -c '[[ \"$XDG_CURRENT_DESKTOP\" != *GNOME* ]]'";
-  #       Type = "forking";
-  #       ExecStart = "${copyq} --start-server hide";
-  #       # Stored options, so they can only be set once the server is up.
-  #       ExecStartPost = "-${pkgs.runtimeShell} -c 'sleep 2; ${copyq} config hide_main_window true disable_tray true maxitems 50'";
-  #       ReadWritePaths = ["%t" "/tmp" "-%h/.local/share/copyq" "-%h/.local/state/copyq" "-%h/.config/copyq"];
-  #       Restart = "on-failure";
-  #       RestartSec = 5;
-  #     };
-  #   Install.WantedBy = ["graphical-session.target"];
-  # };
-
   xdg.desktopEntries = {
     clipboard-history = {
       name = "Clipboard History";
@@ -120,13 +96,6 @@ in {
       categories = ["Utility"];
       noDisplay = true;
     };
-    # clipboard-history-copyq = {
-    #   name = "Clipboard History (CopyQ)";
-    #   exec = "${copyq} toggle";
-    #   icon = "copyq";
-    #   categories = ["Utility"];
-    #   noDisplay = true;
-    # };
     vicinae-toggle = {
       name = "Toggle Vicinae";
       exec = "${config.programs.vicinae.package}/bin/vicinae toggle";
