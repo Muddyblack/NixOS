@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: let
@@ -21,6 +22,10 @@
     __type = "enum";
     inherit variant;
     value = [n];
+  };
+  some = value: {
+    __type = "optional";
+    inherit value;
   };
   spawn = cmd: {
     __type = "enum";
@@ -45,13 +50,53 @@
       key = "${mods}+${dir}";
       action = directionAction variant dir;
     }) ["Left" "Right" "Up" "Down"];
+  visualizerDefaults = pkgs.writeText "audio-visualizer-cosmic.json" (builtins.toJSON (import ./audio-visualizer-look.nix
+    // {
+      desktopLayer = true;
+      # Top edge as a fraction of the screen: centres the card vertically.
+      verticalPosition = 0.45;
+      alwaysVisible = false;
+      hideWhenPaused = true;
+      pauseWhenCovered = false;
+      batterySaver = true;
+    }));
 in {
   home.packages = with pkgs; [
     cosmic-ext-applet-caffeine
     cosmic-ext-applet-external-monitor-brightness
     cosmic-ext-applet-privacy-indicator
     cosmic-ext-tweaks
+    dusk-line-icon-theme
+    tidesi-cosmic-bin
+    audio-visualizer-hyprland
   ];
+
+  systemd.user.services.audio-visualizer-cosmic = {
+    Unit = {
+      Description = "Audio visualizer on the COSMIC desktop";
+      After = ["cosmic-session.target"];
+      PartOf = ["cosmic-session.target"];
+    };
+    Service = {
+      ExecStart = lib.getExe pkgs.audio-visualizer-hyprland;
+      Environment = [
+        "AUDIO_WAVE_DEFAULTS=${visualizerDefaults}"
+        # Cava listens to the speakers; the privacy applet reports any plain
+        # Stream/Input/Audio node as a microphone.
+        "'PIPEWIRE_PROPS={ media.class = \"Stream/Input/Audio/Internal\" }'"
+      ];
+      Restart = "on-failure";
+      RestartSec = 3;
+    };
+    Install.WantedBy = ["cosmic-session.target"];
+  };
+
+  xdg.desktopEntries.audio-visualizer-settings = {
+    name = "Audio Visualizer Settings";
+    exec = "${lib.getExe pkgs.audio-visualizer-hyprland} ipc call settings open";
+    icon = "preferences-desktop-sound";
+    categories = ["Settings"];
+  };
 
   wayland.desktopManager.cosmic = {
     enable = true;
@@ -70,7 +115,51 @@ in {
       ];
     };
 
-    appearance.theme.mode = "dark";
+    appearance.theme = {
+      mode = "dark";
+      dark = {
+        accent = some {
+          red = 0.560784;
+          green = 0.705882;
+          blue = 0.960784;
+        };
+        bg_color = some {
+          red = 0.14902;
+          green = 0.078431;
+          blue = 0.180392;
+          alpha = 1.0;
+        };
+        active_hint = 0;
+        frosted = enumVariant "High";
+        frosted_windows = true;
+        frosted_system_interface = true;
+        frosted_panel = true;
+        frosted_applets = true;
+        # Maximized apps stay opaque: no fullscreen blur on the iGPU.
+        frosted_maximized_apps = false;
+        icon_theme = "Dusk-Line";
+      };
+    };
+
+    configFile = {
+      # cosmic-ctl build-theme predates icon_theme and leaves it out.
+      "com.system76.CosmicTheme.Dark" = {
+        version = 2;
+        entries.icon_theme = "Dusk-Line";
+      };
+      # cosmic-manager only knows the pre-1.12 autohide struct, which
+      # cosmic-panel rejects and resets to Never.
+      "com.system76.CosmicPanel.Dock".entries = {
+        autohide = lib.mkForce (enumVariant "OnOverlap");
+        autohide_behavior = {
+          handle_size = 4;
+          transition_time = 200;
+          unhide_delay = 200;
+          wait_time = 1000;
+        };
+      };
+      "com.system76.CosmicPanel.Panel".entries.autohide = lib.mkForce (enumVariant "Never");
+    };
 
     wallpapers = [
       {
@@ -92,6 +181,8 @@ in {
     # services.libinput, same as Hyprland/Plasma each duplicating touchpad
     # config) and defaults touchpad scrolling to Edge, not TwoFinger.
     compositor.input_touchpad = {
+      # Required since 1.12: without it the whole touchpad config is rejected.
+      state = enumVariant "Enabled";
       # Two-finger click = right click (matches GNOME's "fingers"); the
       # default button-areas needs a click in the exact bottom-right corner.
       click_method = {
@@ -110,7 +201,7 @@ in {
             value = enumVariant "LeftMiddleRight";
           };
           drag = true;
-          drag_lock = true;
+          drag_lock = false;
           enabled = true;
         };
       };
@@ -134,18 +225,18 @@ in {
           };
           scroll_factor = {
             __type = "optional";
-            value = 1.0;
+            value = 2.0;
           };
         };
       };
     };
 
     applets.app-list.settings.favorites = [
-      "com.mitchellh.ghostty"
-      "zen"
       "antigravity"
       "antigravity-ide"
       "code"
+      "zen"
+      "com.mitchellh.ghostty"
       "org.kde.dolphin"
     ];
 
@@ -153,17 +244,13 @@ in {
       {
         name = "Panel";
         anchor = enumVariant "Top";
-        anchor_gap = false;
-        autohide = {
-          __type = "optional";
-          value = null;
-        };
+        anchor_gap = true;
         background = enumVariant "ThemeDefault";
-        border_radius = 0;
+        border_radius_override = some 16;
         expand_to_edges = true;
-        margin = 0;
-        opacity = 0.9;
-        padding = 4;
+        margin = 8;
+        opacity = 0.5;
+        padding_override = some 4;
         spacing = 4;
         # "All", never a hardcoded output name — laptop with a variable
         # external-monitor setup. "Active" reserves the exclusive zone but
@@ -185,16 +272,16 @@ in {
               ]
               [
                 "dev.DBrox.CosmicPrivacyIndicator"
+                "org.muddyblack.tidesi.CosmicApplet"
                 "com.system76.CosmicAppletStatusArea"
                 "net.tropicbliss.CosmicExtAppletCaffeine"
                 "com.system76.CosmicAppletTiling"
-                "com.system76.CosmicAppletInputSources"
-                "com.system76.CosmicAppletAudio"
+                "com.system76.CosmicAppletNotifications"
                 "io.github.cosmic_utils.cosmic-ext-applet-external-monitor-brightness"
+                "com.system76.CosmicAppletBluetooth"
+                "com.system76.CosmicAppletAudio"
                 "com.system76.CosmicAppletNetwork"
                 "com.system76.CosmicAppletBattery"
-                "com.system76.CosmicAppletNotifications"
-                "com.system76.CosmicAppletBluetooth"
                 "com.system76.CosmicAppletPower"
               ]
             ];
@@ -205,28 +292,19 @@ in {
         name = "Dock";
         anchor = enumVariant "Bottom";
         anchor_gap = true;
-        # KDE-style auto-hide: slides away, reappears on hover at the edge.
-        autohide = {
-          __type = "optional";
-          value = {
-            handle_size = 4;
-            transition_time = 200;
-            wait_time = 1000;
-          };
-        };
         autohover_delay_ms = {
           __type = "optional";
           value = 200;
         };
         background = enumVariant "ThemeDefault";
-        border_radius = 24;
+        border_radius_override = some 24;
         expand_to_edges = false;
         # Bottom puts the dock beneath every window, so it was only visible on
         # an empty desktop. Top lets the autohide reveal draw over windows.
         layer = enumVariant "Top";
         margin = 8;
-        opacity = 0.85;
-        padding = 4;
+        opacity = 0.5;
+        padding_override = some 4;
         spacing = 4;
         output = enumVariant "All";
         size = enumVariant "M";
@@ -235,7 +313,6 @@ in {
           value = [
             "com.system76.CosmicPanelAppButton"
             "com.system76.CosmicAppList"
-            "com.system76.CosmicAppletMinimize"
           ];
         };
         plugins_wings = {

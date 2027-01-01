@@ -10,7 +10,7 @@
         makeWrapper ${pkgs.ghostty}/bin/ghostty $out/bin/ghostty \
           --run '
             case "''${XDG_CURRENT_DESKTOP:-}" in
-              *GNOME*|*COSMIC*|*cosmic*)
+              *GNOME*)
                 set -- --background-opacity=0.85 --background-blur=0 "$@"
                 ;;
             esac

@@ -1,9 +1,18 @@
-{pkgs, ...}: let
-  kdePortalPreference = ''
-    [preferred]
-    default=kde;gtk
-    org.freedesktop.impl.portal.Settings=kde
-  '';
+{
+  lib,
+  osConfig,
+  pkgs,
+  ...
+}: let
+  kdePortalPreference =
+    ''
+      [preferred]
+      default=kde;gtk
+      org.freedesktop.impl.portal.Settings=kde
+    ''
+    + lib.optionalString (osConfig.features.keyring.enable or false) ''
+      org.freedesktop.impl.portal.Secret=gnome-keyring
+    '';
 in {
   home.packages = with pkgs; [
     # KDE Plasma addons

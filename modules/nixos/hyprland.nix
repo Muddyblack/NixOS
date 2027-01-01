@@ -43,5 +43,7 @@ lib.mkIf config.features.desktops.hyprland.enable {
     hyprpolkitagent
   ];
 
-  services.gnome.gnome-keyring.enable = true;
+  # Plasma brings its own store when the shared keyring is off.
+  services.gnome.gnome-keyring.enable =
+    lib.mkIf ((config.features.keyring.enable or false) || !config.features.desktops.plasma.enable) true;
 }

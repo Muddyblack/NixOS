@@ -198,6 +198,8 @@ in {
   tidesi = upstreamWidget inputs.tidesi;
   # Upstream also exports the Quickshell panel with its tray helper.
   tidesi-hyprland = inputs.tidesi.packages.${final.stdenv.hostPlatform.system}.hyprland;
+  tidesi-app = inputs.tidesi.packages.${final.stdenv.hostPlatform.system}.desktop;
+  tidesi-cosmic-bin = final.callPackage ./widgets/tidesi-cosmic-bin.nix {};
   advanced-weather-widget = final.callPackage ./widgets/advanced-weather-widget.nix {};
   nixdatifier = upstreamWidget inputs.nixdatifier;
   # Upstream also exports a standalone Hyprland/Quickshell panel package.
@@ -227,6 +229,7 @@ in {
   # ICONS & CURSORS
   # ═══════════════════════════════════════════════════════════════════════════
   colorful-icon-theme = final.callPackage ./icons-cursors/colorful-icon-theme.nix {};
+  dusk-line-icon-theme = final.callPackage ./icons-cursors/dusk-line-icon-theme.nix {};
   slot-icon-theme = final.callPackage ./icons-cursors/slot-icon-theme.nix {};
   sweet-cursors = final.callPackage ./icons-cursors/sweet-cursors.nix {};
 
