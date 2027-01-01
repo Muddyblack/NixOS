@@ -68,6 +68,7 @@ in {
     cosmic-ext-tweaks
     dusk-line-icon-theme
     tidesi-cosmic-bin
+    nixdatifier-app
     audio-visualizer-hyprland
   ];
 
@@ -85,6 +86,22 @@ in {
         # Stream/Input/Audio node as a microphone.
         "'PIPEWIRE_PROPS={ media.class = \"Stream/Input/Audio/Internal\" }'"
       ];
+      Restart = "on-failure";
+      RestartSec = 3;
+    };
+    Install.WantedBy = ["cosmic-session.target"];
+  };
+
+  systemd.user.services.nixdatifier-cosmic = {
+    Unit = {
+      Description = "Nixdatifier in the COSMIC tray";
+      After = ["cosmic-session.target"];
+      PartOf = ["cosmic-session.target"];
+      # A rebuild started from the app must not restart it halfway through.
+      X-SwitchMethod = "keep-old";
+    };
+    Service = {
+      ExecStart = "${lib.getExe pkgs.nixdatifier-app} --background";
       Restart = "on-failure";
       RestartSec = 3;
     };
